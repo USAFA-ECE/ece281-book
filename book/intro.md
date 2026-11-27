@@ -1,6 +1,6 @@
 # ECE 281: Digital Design and Computer Architecture
 
-2026 Spring Syllabus
+2027 Spring Syllabus
 
 ## Schedule
 
@@ -167,7 +167,7 @@ You must complete all minimum functionalities on labs and in-class exercises in 
 
 **Labs** include the code and demonstration for a lab exercise. The lab report is submitted/graded separately, see below.
 
-**Lab Reports** must follow the format outlined in the ECE 281 [project report template](https://usafa0.sharepoint.com/:w:/r/sites/ECE281/Class%20Materials/ECE382_Project%20Report%20Template.docx?d=wfdbfc40c053e495a8b48dba315fe17ef&csf=1&web=1&e=CkZ0bH)
+**Lab Reports** must follow the format outlined in the ECE 281 [lab report template](https://usafa0.sharepoint.com/:w:/r/sites/ECE281/Class%20Materials/Labs/Lab_Report_Template.docx?d=w1447ae1840da41c28f178ea60a4d5c6f&csf=1&web=1&e=2OAWeO). A [lab report rubric](https://usafa0.sharepoint.com/:w:/r/sites/ECE281/Class%20Materials/Labs/Lab_Report_Rubric.docx?d=w5ea09c98a7904bccbc9b5e673b0c2514&csf=1&web=1&e=EH1haf) and [example lab report](https://usafa0.sharepoint.com/:w:/r/sites/ECE281/Class%20Materials/Labs/Lab_Report_Example_4-to-1Mux.docx?d=w0bbec883435044508ecd8b5d0a5fd287&csf=1&web=1&e=EJJEM9) can be found on the course Teams page.
 
 #### Late Assignments
 
