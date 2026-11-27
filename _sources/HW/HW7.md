@@ -1,4 +1,4 @@
-# HW 6 - Digital Schematics
+# HW 7 - Digital Schematics
 
 The intent of this HW is to teach you how to draw and simulate digital logic schematics.
 
