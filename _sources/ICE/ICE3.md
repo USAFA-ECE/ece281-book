@@ -6,7 +6,7 @@
 ```
 
 (ripple-adder-hw)=
-## HW 12
+## HW 13
 
 1. Read **Overview** and **Background** sections below.
 2. Copy and clone *your* copy of https://github.com/USAFA-ECE/ece281-ice3
@@ -170,7 +170,7 @@ Declare a **full_adder** component declaration to `ripple_adder.vhd` between the
 The full adder component must match the entity declaration in `full_adder.vhd`.
 
 ```{hint}
-These port names match the names from [HW 12's Digital!](../HW/HW12.md)
+These port names match the names from [HW 13's Digital!](../HW/HW13.md)
 ```
 
 ```vhdl
