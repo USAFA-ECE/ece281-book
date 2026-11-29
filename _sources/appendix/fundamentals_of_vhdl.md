@@ -1,4 +1,4 @@
-# Chapter: Fundamentals of VHDL for Digital Design
+# Fundamentals of VHDL for Digital Design
 
 **Estimated Reading Time:** 30–45 minutes
 
@@ -18,7 +18,7 @@ After completing this chapter, you will be able to:
 
 ## Before You Begin
 
-In the last few lessons, you were introduced to the building blocks of digital systems: binary numbers, logic gates (such as AND, OR, XOR, and XNOR), truth tables, and multi-bit buses. You also already have experience writing software programs (for example, in an introductory Python course). This chapter bridges those two worlds—showing you how to describe digital circuits using text, and helping you shift your mindset from *software programmer* to *hardware designer*.
+In the last few lessons, you were introduced to the building blocks of digital systems: binary numbers, logic gates (e.g. AND, OR, XOR, XNOR, etc.), truth tables, and multi-bit buses. You also gained experience writing software programs in previous courses (e.g. CompSci 110). This chapter bridges those two worlds—showing you how to describe digital circuits using text, and helping you shift your mindset from *software programmer* to *hardware designer*.
 
 ---
 
@@ -35,13 +35,16 @@ The CPU executes line 1, finishes it, and *then* executes line 2. This is called
 
 **VHDL** (which stands for *VHSIC Hardware Description Language*) looks a little like a software language on the screen, **but it is not a programming language.** You are not writing instructions for a CPU to execute. Instead, you are writing a blueprint of a **physical electronic circuit**.
 
-In this course, specialized software will read your VHDL blueprint and configure an **FPGA (Field-Programmable Gate Array)**—a reconfigurable chip filled with programmable logic blocks and wires—so that the chip physically *becomes* the circuit you described.
+In this course, specialized software will read your VHDL blueprint and configure an **FPGA (Field-Programmable Gate Array)**—a reconfigurable chip filled with programmable logic blocks and wires—so the chip physically *becomes* the circuit you described.
 
 ### Concurrency: Everything Happens at Once
 
 Imagine wiring two separate light switches to two separate light bulbs on a circuit board. When you flip both switches, the bulbs do not wait in line for each other—electricity flows through both circuits simultaneously.
 
 Digital hardware works the same way. In VHDL, statements outside of special blocks represent physical hardware circuits that all operate **concurrently** (at the exact same time). Changing the order of two concurrent statements in a VHDL file does not change the circuit at all—just like drawing Gate A on the top of a schematic and Gate B on the bottom produces the exact same circuit as drawing Gate B on top and Gate A on the bottom.
+
+> **A Note on "Concurrency": Software vs. Hardware**
+> If you have encountered the term *concurrency* in a software course, be careful—it means something different there. In **software**, concurrency typically refers to **interleaving**: a CPU rapidly switches back and forth between multiple tasks so they *appear* to run together, even though a single core still executes only one instruction at a time. In **hardware**, concurrency means **true parallelism**: every logic gate and wire you describe physically exists on the FPGA at the same time, so all parts of your circuit operate simultaneously.
 
 | Concept | Software Languages (e.g., Python, C, Java, Rust) | VHDL (Hardware Description) |
 | :--- | :--- | :--- |
@@ -360,22 +363,22 @@ Below is the schematic diagram of our `compare` entity and its internal gates. N
   <circle cx="287" cy="265" r="4.5" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
   <text x="254" y="269" text-anchor="middle" font-family="monospace" font-size="11" font-weight="bold" fill="#0f172a">u3</text>
 
-  <!-- === Internal Wires (w_bit_match) connecting XNORs to AND4 === -->
+  <!-- === Internal Wires (c_bit_match) connecting XNORs to AND4 === -->
   <!-- u0 -> AND4 pin 1 (y=148) -->
   <polyline points="292,85 415,85 415,148 460,148" fill="none" stroke="#0284c7" stroke-width="1.8"/>
-  <text x="352" y="79" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#0369a1">w_bit_match(0)</text>
+  <text x="352" y="79" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#0369a1">c_bit_match(0)</text>
 
   <!-- u1 -> AND4 pin 2 (y=166) -->
   <polyline points="292,145 395,145 395,166 460,166" fill="none" stroke="#0284c7" stroke-width="1.8"/>
-  <text x="344" y="139" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#0369a1">w_bit_match(1)</text>
+  <text x="344" y="139" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#0369a1">c_bit_match(1)</text>
 
   <!-- u2 -> AND4 pin 3 (y=184) -->
   <polyline points="292,205 395,205 395,184 460,184" fill="none" stroke="#0284c7" stroke-width="1.8"/>
-  <text x="344" y="220" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#0369a1">w_bit_match(2)</text>
+  <text x="344" y="220" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#0369a1">c_bit_match(2)</text>
 
   <!-- u3 -> AND4 pin 4 (y=202) -->
   <polyline points="292,265 415,265 415,202 460,202" fill="none" stroke="#0284c7" stroke-width="1.8"/>
-  <text x="352" y="280" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#0369a1">w_bit_match(3)</text>
+  <text x="352" y="280" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#0369a1">c_bit_match(3)</text>
 
   <!-- === 4-Input AND Gate u4 (cy = 175) === -->
   <path d="M 460,135 L 495,135 A 40,40 0 0 1 495,215 L 460,215 Z" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
@@ -460,7 +463,7 @@ Building a structural architecture always follows three steps:
 2. **Declare Internal Wiring Signals:** Still between `IS` and `BEGIN`, declare any internal `SIGNAL` wires needed to connect the components to each other (using the `w_` ESEC prefix).
 3. **Instantiate Components (Place and Wire the Chips):** After `BEGIN`, create uniquely named instances (`u0`, `u1`, etc.) and wire their pins using **named port mapping** (`PORT MAP`).
 
-Notice below how each component has its own distinct port names (`i_in1`, `i_in2`, `o_xnor_out` on `xnor2`; `i_in1`–`i_in4`, `o_and_out` on `and4`), which makes it easy to distinguish the *component's pins* from the *`compare` entity's signals* (`i_bus_a`, `i_bus_b`, `w_bit_match`, `o_equals`):
+Notice below how each component has its own distinct port names (`i_in1`, `i_in2`, `o_xnor_out` on `xnor2`; `i_in1`–`i_in4`, `o_and_out` on `and4`), which makes it easy to distinguish the *component's pins* from the *`compare` entity's signals* (`i_bus_a`, `i_bus_b`, `c_bit_match`, `o_equals`):
 
 ```vhdl
 ARCHITECTURE structure OF compare IS
@@ -625,11 +628,23 @@ END structure;
 
 #### Solution Walkthrough
 
-1. **TODO 1 (Component Declaration):** Declare `or2` with `i_in1, i_in2 : IN std_logic;` and `o_or_out : OUT std_logic` (no trailing semicolon).
-2. **TODO 2 (Internal Signals):** Declare `w_partial_sum`, `w_carry_1`, and `w_carry_2` as `std_logic` using the `SIGNAL` keyword.
-3. **TODO 3 (Instantiations):** Always keep the **component's port on the left** of `=>` and the **`full_adder` signal/port on the right**:
-   * For `u1`, map `half_adder`'s `i_a` to `w_partial_sum`, `i_b` to `i_carry_in`, `o_sum` to `o_full_sum`, and `o_carry_out` to `w_carry_2`.
-   * For `u2`, map `or2`'s `i_in1` to `w_carry_1`, `i_in2` to `w_carry_2`, and `o_or_out` to `o_carry_out`.
+1. **TODO 1 (Component Declaration):** Declare `or2` component with:
+   * `i_in1, i_in2 : IN std_logic;`
+   * `o_or_out : OUT std_logic` (no trailing semicolon).
+2. **TODO 2 (Internal Signals):** Use `SIGNAL` keyword to declare for following `std_logic` internal signals:
+   * `w_partial_sum`
+   * `w_carry_1`
+   * `w_carry_2`
+3. **TODO 3 (Instantiations):** Instantiate the following components, remembering to always keep the **component's port on the left** of `=>` and the **`full_adder` signal/port on the right**:
+   * For `u1`, map `half_adder`'s:
+      * `i_a` to `w_partial_sum`
+      * `i_b` to `i_carry_in`
+      * `o_sum` to `o_full_sum`
+      * `o_carry_out` to `w_carry_2`.
+   * For `u2`, map `or2`'s:
+      * `i_in1` to `w_carry_1`
+      * `i_in2` to `w_carry_2`
+      * `o_or_out` to `o_carry_out`.
 
 ```vhdl
 ARCHITECTURE structure OF full_adder IS
