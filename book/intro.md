@@ -94,9 +94,11 @@ and you will continue to reference it in other courses.
 **Sharing a digital copy is illegal and a violation of the honor code.**
 
 - [Publisher link](https://shop.elsevier.com/books/digital-design-and-computer-architecture-risc-v-edition/harris/978-0-12-820064-3)
-- [Supplemental materials](https://pages.hmc.edu/harris/ddca/ddcarv.html)
+- [Textbook Companion Resources](https://pages.hmc.edu/harris/ddca/ddcarv.html)
 
 Readings should be completed *prior* to class.
+
+This course uses *VHSIC Hardware Description Language (VHDL)* to implement the digital designs covered in this course. The course includes lectures, readings, and templates to help students learn the fundamentals of VHDL, but it is **HIGHLY ENCOURAGED** that students also reference the following **FREE** textbook: [Free Range VHDL](./appendix/FreeRangeVHDL.pdf).
 
 ### Policies
 
