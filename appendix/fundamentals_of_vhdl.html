@@ -1,0 +1,1532 @@
+
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+
+    <title>Chapter: Fundamentals of VHDL for Digital Design &#8212; ECE 281</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" href="../_static/styles/sphinx-book-theme.css?digest=14f4ca6b54d191a8c7657f6c759bf11a5fb86285" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/print.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/design-style.4045f2051d55cab465a707391d5b2007.min.css" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/clipboard.min.js"></script>
+    <script src="../_static/copybutton.js"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?digest=5a5c038af52cf7bc1a1ec88eea08e6366ee68824"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../_static/design-tabs.js"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"
+const thebe_selector = ".thebe,.cell"
+const thebe_selector_input = "pre"
+const thebe_selector_output = ".output, .cell_output"
+</script>
+    <script async="async" src="../_static/sphinx-thebe.js"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'appendix/fundamentals_of_vhdl';</script>
+    <link rel="shortcut icon" href="../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo.png" class="logo__image only-light" alt="ECE 281 - Home"/>
+    <script>document.write(`<img src="../_static/logo.png" class="logo__image only-dark" alt="ECE 281 - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item"><nav class="bd-links" id="bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../intro.html">
+                    ECE 281: Digital Design and Computer Architecture
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">In Class Exercise</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../ICE/ICE0.html">BCE 0: Get started with Git</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ICE/ICE1.html">ICE 1: Breadboard Half Adder</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ICE/ICE2.html">ICE 2: VHDL Half-Adder</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ICE/ICE3.html">ICE 3: Ripple-Carry Adder</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ICE/ICE4.html">ICE 4: Stoplight</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ICE/ICE5.html">ICE 5: Basic Elevator Controller</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ICE/ICE6.html">ICE 6: Time Division Multiplexor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ICE/ICE7.html">ICE 7: RISC-V LED</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Labs</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../lab/lab1.html">Lab 1 - ThirtyOneDayMonth</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../lab/lab2.html">Lab 2 - Seven Segment Display Decoder</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../lab/lab3.html">Lab 3 - Thunderbird Turn Signal</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../lab/lab4.html">Lab 4 - Moore Elevator Controller</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../lab/lab5.html">Lab 5 - Basic CPU</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Homework</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../HW/HW7.html">HW 7 - Digital Schematics</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Appendix</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="github.html">GitHub real fast</a></li>
+<li class="toctree-l1"><a class="reference internal" href="vivado.html">Xilinx Vivado</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><label class="sidebar-toggle primary-toggle btn btn-sm" for="__primary" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</label></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/usafa-ece/ece281-book" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/usafa-ece/ece281-book/issues/new?title=Issue%20on%20page%20%2Fappendix/fundamentals_of_vhdl.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/appendix/fundamentals_of_vhdl.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<label class="sidebar-toggle secondary-toggle btn btn-sm" for="__secondary"title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</label>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Chapter: Fundamentals of VHDL for Digital Design</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#learning-objectives">Learning Objectives</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#before-you-begin">Before You Begin</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#describing-hardware-instead-of-writing-software">1. Describing Hardware Instead of Writing Software</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#concurrency-everything-happens-at-once">Concurrency: Everything Happens at Once</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#checkpoint-1">Checkpoint 1</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-four-pillars-of-vhdl-design">2. The Four Pillars of VHDL Design</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-entity-declaration-designing-the-chip-s-pins">3. The Entity Declaration: Designing the Chip’s Pins</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#standard-libraries-and-signal-types-ieee-1164">Standard Libraries and Signal Types (IEEE 1164)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#legal-vhdl-identifiers">Legal VHDL Identifiers</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#esec-naming-conventions">ESEC Naming Conventions</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#used-right-away-combinational-circuits-interfaces">Used Right Away (Combinational Circuits &amp; Interfaces)</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#preview-used-later-this-semester-testbenches-sequential-circuits-fsms">Preview: Used Later This Semester (Testbenches, Sequential Circuits &amp; FSMs)</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#port-modes">Port Modes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#anatomy-of-an-entity-declaration">Anatomy of an Entity Declaration</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#worked-example-1-interpreting-an-entity-declaration">Worked Example 1: Interpreting an Entity Declaration</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#solution-walkthrough">Solution Walkthrough</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#worked-example-2-writing-an-entity-declaration-from-a-specification">Worked Example 2: Writing an Entity Declaration from a Specification</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Solution Walkthrough</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#checkpoint-2">Checkpoint 2</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-architecture-body-what-happens-inside-the-black-box">4. The Architecture Body: What Happens Inside the Black Box</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#digital-logic-refresher-a-4-bit-equality-comparator">Digital Logic Refresher: A 4-Bit Equality Comparator</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#style-1-dataflow-architecture">Style 1: Dataflow Architecture</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#style-2-behavioral-architecture">Style 2: Behavioral Architecture</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#style-3-structural-architecture">Style 3: Structural Architecture</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#comparing-the-three-styles">Comparing the Three Styles</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#worked-example-3-writing-a-dataflow-architecture">Worked Example 3: Writing a Dataflow Architecture</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">Solution Walkthrough</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#worked-example-4-completing-a-structural-architecture">Worked Example 4: Completing a Structural Architecture</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">Solution Walkthrough</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#checkpoint-3">Checkpoint 3</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#designing-big-systems-abstraction-and-hierarchy">5. Designing Big Systems: Abstraction and Hierarchy</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#abstraction">1. Abstraction</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hierarchy">2. Hierarchy</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#checkpoint-4">Checkpoint 4</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#chapter-summary-quick-reference">Chapter Summary &amp; Quick Reference</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#checkpoint-answers">Checkpoint Answers</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#checkpoint-1-answers">Checkpoint 1 Answers</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#checkpoint-2-answers">Checkpoint 2 Answers</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#checkpoint-3-answers">Checkpoint 3 Answers</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#checkpoint-4-answers">Checkpoint 4 Answers</a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="chapter-fundamentals-of-vhdl-for-digital-design">
+<h1>Chapter: Fundamentals of VHDL for Digital Design<a class="headerlink" href="#chapter-fundamentals-of-vhdl-for-digital-design" title="Permalink to this heading">#</a></h1>
+<p><strong>Estimated Reading Time:</strong> 30–45 minutes</p>
+<section id="learning-objectives">
+<h2>Learning Objectives<a class="headerlink" href="#learning-objectives" title="Permalink to this heading">#</a></h2>
+<p>After completing this chapter, you will be able to:</p>
+<ol class="arabic simple">
+<li><p>Explain the fundamental difference between <strong>sequential software programming languages</strong> (such as Python, C, Java, and Rust) and <strong>concurrent hardware description</strong> (VHDL).</p></li>
+<li><p>Define and relate the four core concepts of VHDL: <strong>Entity</strong>, <strong>Architecture</strong>, <strong>Component</strong>, and <strong>Named Instance</strong>.</p></li>
+<li><p>Write and interpret valid <strong>Entity</strong> declarations using IEEE 1164 data types (<code class="docutils literal notranslate"><span class="pre">std_logic</span></code> and <code class="docutils literal notranslate"><span class="pre">std_logic_vector</span></code>), port modes, legal identifiers, and ESEC naming conventions.</p></li>
+<li><p>Implement and interpret combinational circuits using all three VHDL architecture styles: <strong>Dataflow</strong>, <strong>Behavioral</strong>, and <strong>Structural</strong> (with explicit component declarations and named port mapping).</p></li>
+<li><p>Apply the principles of <strong>Abstraction</strong> and <strong>Hierarchy</strong> to explain how complex digital systems are constructed from basic logic gates.</p></li>
+</ol>
+</section>
+<section id="before-you-begin">
+<h2>Before You Begin<a class="headerlink" href="#before-you-begin" title="Permalink to this heading">#</a></h2>
+<p>In the last few lessons, you were introduced to the building blocks of digital systems: binary numbers, logic gates (such as AND, OR, XOR, and XNOR), truth tables, and multi-bit buses. You also already have experience writing software programs (for example, in an introductory Python course). This chapter bridges those two worlds—showing you how to describe digital circuits using text, and helping you shift your mindset from <em>software programmer</em> to <em>hardware designer</em>.</p>
+</section>
+<hr class="docutils" />
+<section id="describing-hardware-instead-of-writing-software">
+<h2>1. Describing Hardware Instead of Writing Software<a class="headerlink" href="#describing-hardware-instead-of-writing-software" title="Permalink to this heading">#</a></h2>
+<p>In traditional software programming languages—such as <strong>Python, C, Java, or Rust</strong>—you solve problems by writing <strong>algorithms</strong>: step-by-step recipes that a processor (CPU) executes one line at a time. For example, in software you might write:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">a</span> <span class="o">=</span> <span class="mi">1</span>
+<span class="n">b</span> <span class="o">=</span> <span class="n">a</span> <span class="o">+</span> <span class="mi">1</span>
+</pre></div>
+</div>
+<p>The CPU executes line 1, finishes it, and <em>then</em> executes line 2. This is called <strong>sequential execution</strong>, and it is how virtually all general-purpose software languages operate.</p>
+<p><strong>VHDL</strong> (which stands for <em>VHSIC Hardware Description Language</em>) looks a little like a software language on the screen, <strong>but it is not a programming language.</strong> You are not writing instructions for a CPU to execute. Instead, you are writing a blueprint of a <strong>physical electronic circuit</strong>.</p>
+<p>In this course, specialized software will read your VHDL blueprint and configure an <strong>FPGA (Field-Programmable Gate Array)</strong>—a reconfigurable chip filled with programmable logic blocks and wires—so that the chip physically <em>becomes</em> the circuit you described.</p>
+<section id="concurrency-everything-happens-at-once">
+<h3>Concurrency: Everything Happens at Once<a class="headerlink" href="#concurrency-everything-happens-at-once" title="Permalink to this heading">#</a></h3>
+<p>Imagine wiring two separate light switches to two separate light bulbs on a circuit board. When you flip both switches, the bulbs do not wait in line for each other—electricity flows through both circuits simultaneously.</p>
+<p>Digital hardware works the same way. In VHDL, statements outside of special blocks represent physical hardware circuits that all operate <strong>concurrently</strong> (at the exact same time). Changing the order of two concurrent statements in a VHDL file does not change the circuit at all—just like drawing Gate A on the top of a schematic and Gate B on the bottom produces the exact same circuit as drawing Gate B on top and Gate A on the bottom.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Concept</p></th>
+<th class="head text-left"><p>Software Languages (e.g., Python, C, Java, Rust)</p></th>
+<th class="head text-left"><p>VHDL (Hardware Description)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><strong>Primary Goal</strong></p></td>
+<td class="text-left"><p>Tell a CPU what steps to run</p></td>
+<td class="text-left"><p>Describe physical logic gates and wires</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Execution Model</strong></p></td>
+<td class="text-left"><p>Sequential (one line after another)</p></td>
+<td class="text-left"><p>Concurrent (all hardware runs simultaneously)</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>Meaning of a name</strong></p></td>
+<td class="text-left"><p>A variable stored in RAM</p></td>
+<td class="text-left"><p>A physical wire (signal) carrying voltage (<code class="docutils literal notranslate"><span class="pre">0</span></code> or <code class="docutils literal notranslate"><span class="pre">1</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Hardware Target</strong></p></td>
+<td class="text-left"><p>Runs on a general-purpose CPU</p></td>
+<td class="text-left"><p>Synthesized into custom circuitry on an FPGA</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="checkpoint-1">
+<h3>Checkpoint 1<a class="headerlink" href="#checkpoint-1" title="Permalink to this heading">#</a></h3>
+<p><em>(Check your work against the Checkpoint Answers at the end of the chapter.)</em></p>
+<ol class="arabic simple">
+<li><p>Why is it inaccurate to say that an FPGA “runs VHDL code line by line” the way a computer runs a software program?</p></li>
+<li><p>If you swap the order of two independent Boolean equations in a VHDL dataflow design, does the resulting physical circuit change? Why or why not?</p></li>
+</ol>
+</section>
+</section>
+<hr class="docutils" />
+<section id="the-four-pillars-of-vhdl-design">
+<h2>2. The Four Pillars of VHDL Design<a class="headerlink" href="#the-four-pillars-of-vhdl-design" title="Permalink to this heading">#</a></h2>
+<p>When electrical engineers build a circuit on a physical breadboard, they pick integrated circuit (IC) chips from a parts bin, place them on the board, and connect their metal pins with wires. VHDL uses the exact same mental model, organized around <strong>four core concepts</strong>:</p>
+<ol class="arabic simple">
+<li><p><strong>Entity:</strong> The <em>external interface</em> of a design—just like the physical pins sticking out of a black plastic IC chip. An entity tells the rest of the system what inputs go in and what outputs come out, without revealing what is inside.</p></li>
+<li><p><strong>Architecture:</strong> The <em>internal behavior or structure inside that black plastic IC chip</em> (the entity)—describing what actually happens between the entity’s pins.</p></li>
+<li><p><strong>Component:</strong> A reusable “chip” or “building block” that can be placed inside a larger system. Declaring a component in VHDL is like listing a chip in your <strong>parts inventory</strong>—you cannot place a chip onto your circuit board unless it is in your inventory!</p></li>
+<li><p><strong>Named Instance:</strong> A specific, uniquely labeled copy of a component placed into your circuit. If you need four 2-input XNOR gates in a design, you declare the <code class="docutils literal notranslate"><span class="pre">xnor2</span></code> component <em>once</em> in your inventory, and then create four <strong>named instances</strong> (e.g., <code class="docutils literal notranslate"><span class="pre">u0</span></code>, <code class="docutils literal notranslate"><span class="pre">u1</span></code>, <code class="docutils literal notranslate"><span class="pre">u2</span></code>, <code class="docutils literal notranslate"><span class="pre">u3</span></code>) in your circuit.</p></li>
+</ol>
+<p>Every standalone VHDL module consists of an <strong>Entity/Architecture Pair</strong>. An architecture cannot exist on its own—it must always be paired with an entity.</p>
+</section>
+<hr class="docutils" />
+<section id="the-entity-declaration-designing-the-chip-s-pins">
+<h2>3. The Entity Declaration: Designing the Chip’s Pins<a class="headerlink" href="#the-entity-declaration-designing-the-chip-s-pins" title="Permalink to this heading">#</a></h2>
+<section id="standard-libraries-and-signal-types-ieee-1164">
+<h3>Standard Libraries and Signal Types (IEEE 1164)<a class="headerlink" href="#standard-libraries-and-signal-types-ieee-1164" title="Permalink to this heading">#</a></h3>
+<p>Out of the box, core VHDL does not include the standard electrical logic types used in modern digital design. To access them, we include two lines at the top of every VHDL file:</p>
+<div class="highlight-vhdl notranslate"><div class="highlight"><pre><span></span><span class="k">LIBRARY</span><span class="w"> </span><span class="nn">ieee</span><span class="p">;</span>
+<span class="k">USE</span><span class="w"> </span><span class="nn">ieee.std_logic_1164.</span><span class="k">ALL</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">std_logic_1164</span></code> package defines a 9-valued logic system (capable of representing <code class="docutils literal notranslate"><span class="pre">'0'</span></code>, <code class="docutils literal notranslate"><span class="pre">'1'</span></code>, and seven other hardware states such as uninitialized <code class="docutils literal notranslate"><span class="pre">'U'</span></code>, unknown <code class="docutils literal notranslate"><span class="pre">'X'</span></code>, or high-impedance <code class="docutils literal notranslate"><span class="pre">'Z'</span></code>). As a beginner, you will work almost exclusively with <code class="docutils literal notranslate"><span class="pre">'0'</span></code> (logic low) and <code class="docutils literal notranslate"><span class="pre">'1'</span></code> (logic high), using two data types:</p>
+<ul class="simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">std_logic</span></code></strong>: Represents a <strong>single wire</strong> carrying 1 bit of information. Single-bit values are written in <strong>single quotes</strong>: <code class="docutils literal notranslate"><span class="pre">'0'</span></code> or <code class="docutils literal notranslate"><span class="pre">'1'</span></code>.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">std_logic_vector</span></code></strong>: Represents a <strong>multi-bit bus</strong>—a group of parallel wires treated as a single bundle.</p></li>
+</ul>
+<blockquote>
+<div><p><strong>Digital Logic Refresher — Multi-Bit Buses (<code class="docutils literal notranslate"><span class="pre">DOWNTO</span></code> vs. <code class="docutils literal notranslate"><span class="pre">TO</span></code>) &amp; Bit Indexing:</strong>
+Suppose you want to send an 8-bit binary number (like <code class="docutils literal notranslate"><span class="pre">10110010</span></code>) into a circuit. Instead of creating eight separate ports named <code class="docutils literal notranslate"><span class="pre">data0</span></code>, <code class="docutils literal notranslate"><span class="pre">data1</span></code>, …, <code class="docutils literal notranslate"><span class="pre">data7</span></code>, digital designers bundle those 8 wires into a single <strong>bus</strong>, often drawn on schematic diagrams as <code class="docutils literal notranslate"><span class="pre">data[7:0]</span></code>.</p>
+<p>In VHDL, you declare this bus as <code class="docutils literal notranslate"><span class="pre">std_logic_vector(7</span> <span class="pre">DOWNTO</span> <span class="pre">0)</span></code>. Why <code class="docutils literal notranslate"><span class="pre">DOWNTO</span></code>? Because in standard binary notation, the leftmost bit is the Most Significant Bit (MSB, worth <span class="math notranslate nohighlight">\(2^7 = 128\)</span>) and the rightmost bit is the Least Significant Bit (LSB, worth <span class="math notranslate nohighlight">\(2^0 = 1\)</span>). Using <code class="docutils literal notranslate"><span class="pre">DOWNTO</span></code> keeps each bit’s index aligned with its power of 2.</p>
+<p>Note that VHDL also allows ascending ranges using <strong><code class="docutils literal notranslate"><span class="pre">TO</span></code></strong>, such as <code class="docutils literal notranslate"><span class="pre">std_logic_vector(0</span> <span class="pre">TO</span> <span class="pre">3)</span></code>, where bit 0 is on the left. While we primarily use <strong><code class="docutils literal notranslate"><span class="pre">DOWNTO</span></code></strong> in this course, knowing that <code class="docutils literal notranslate"><span class="pre">TO</span></code> exists is helpful if you consult external textbooks or online VHDL references.</p>
+<p><strong>Quotes &amp; Single-Wire Indexing:</strong> When assigning a value to an <em>entire</em> multi-bit bus, use <strong>double quotes</strong>, such as <code class="docutils literal notranslate"><span class="pre">o_data_out</span> <span class="pre">&lt;=</span> <span class="pre">&quot;10110010&quot;;</span></code>. However, you can still read or assign a value to a <strong>single wire</strong> inside a multi-bit bus using <strong>parentheses</strong> for indexing—for example, <code class="docutils literal notranslate"><span class="pre">o_data_out(0)</span> <span class="pre">&lt;=</span> <span class="pre">'1';</span></code> (the VHDL equivalent of <code class="docutils literal notranslate"><span class="pre">data[0]</span></code> on a schematic). Because <code class="docutils literal notranslate"><span class="pre">o_data_out(0)</span></code> refers to just <em>one</em> wire (<code class="docutils literal notranslate"><span class="pre">std_logic</span></code>), you must use <strong>single quotes</strong> (<code class="docutils literal notranslate"><span class="pre">'0'</span></code> or <code class="docutils literal notranslate"><span class="pre">'1'</span></code>).</p>
+</div></blockquote>
+</section>
+<section id="legal-vhdl-identifiers">
+<h3>Legal VHDL Identifiers<a class="headerlink" href="#legal-vhdl-identifiers" title="Permalink to this heading">#</a></h3>
+<p>Every entity, port, signal, and architecture needs a name (an <strong>identifier</strong>). VHDL enforces four strict rules:</p>
+<ol class="arabic simple">
+<li><p>Only <strong>letters</strong> (<code class="docutils literal notranslate"><span class="pre">A–Z</span></code>, <code class="docutils literal notranslate"><span class="pre">a–z</span></code>), <strong>digits</strong> (<code class="docutils literal notranslate"><span class="pre">0–9</span></code>), and <strong>underscores</strong> (<code class="docutils literal notranslate"><span class="pre">_</span></code>) are allowed.</p></li>
+<li><p>The <strong>first character must be a letter</strong>.</p></li>
+<li><p>The <strong>last character cannot be an underscore</strong>, and <strong>two underscores in a row (<code class="docutils literal notranslate"><span class="pre">__</span></code>) are not allowed</strong>.</p></li>
+<li><p><strong>Reserved words</strong> (keywords like <code class="docutils literal notranslate"><span class="pre">entity</span></code>, <code class="docutils literal notranslate"><span class="pre">port</span></code>, <code class="docutils literal notranslate"><span class="pre">in</span></code>, <code class="docutils literal notranslate"><span class="pre">out</span></code>, <code class="docutils literal notranslate"><span class="pre">case</span></code>, <code class="docutils literal notranslate"><span class="pre">end</span></code>) cannot be used as names.</p></li>
+</ol>
+<p>Additionally, VHDL is <strong>case-insensitive</strong> (<code class="docutils literal notranslate"><span class="pre">i_Clk</span></code>, <code class="docutils literal notranslate"><span class="pre">I_CLK</span></code>, and <code class="docutils literal notranslate"><span class="pre">i_clk</span></code> all refer to the exact same identifier), though staying consistent makes your code much easier to read.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Legal Identifiers</p></th>
+<th class="head text-left"><p>Illegal Identifiers</p></th>
+<th class="head text-left"><p>Reason Illegal</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">i_tx_clk</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">_tx_clk</span></code></p></td>
+<td class="text-left"><p>Starts with an underscore</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">i_Three_State_Enable</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">8B10B</span></code></p></td>
+<td class="text-left"><p>Starts with a digit</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">o_select_7D</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">large#num</span></code></p></td>
+<td class="text-left"><p>Contains an invalid character (<code class="docutils literal notranslate"><span class="pre">#</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">w_hit_count</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">case</span></code></p></td>
+<td class="text-left"><p>Reserved VHDL keyword</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">c_data_out</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">data__out</span></code></p></td>
+<td class="text-left"><p>Two consecutive underscores</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">o_clk</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">clk_</span></code></p></td>
+<td class="text-left"><p>Ends with an underscore</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<blockquote>
+<div><p><strong>Best Practice — Choose Descriptive Identifiers:</strong> Just because an identifier is <em>legal</em> in VHDL does not mean it is a <em>good</em> name. Always choose descriptive names that make a signal’s function immediately obvious to a human reader—for example, <code class="docutils literal notranslate"><span class="pre">i_data_in</span></code>, <code class="docutils literal notranslate"><span class="pre">o_carry_out</span></code>, and <code class="docutils literal notranslate"><span class="pre">o_sum</span></code> instead of cryptic abbreviations like <code class="docutils literal notranslate"><span class="pre">i_x</span></code>, <code class="docutils literal notranslate"><span class="pre">o_c</span></code>, or <code class="docutils literal notranslate"><span class="pre">o_s</span></code>. Short, single-letter names are acceptable only when they are universally recognized standard notation for a specific component (such as <code class="docutils literal notranslate"><span class="pre">i_d</span></code> and <code class="docutils literal notranslate"><span class="pre">o_q</span></code> on a D flip-flop, or <code class="docutils literal notranslate"><span class="pre">i_a</span></code> and <code class="docutils literal notranslate"><span class="pre">i_b</span></code> on a half adder).</p>
+</div></blockquote>
+</section>
+<section id="esec-naming-conventions">
+<h3>ESEC Naming Conventions<a class="headerlink" href="#esec-naming-conventions" title="Permalink to this heading">#</a></h3>
+<p>To keep complex hardware designs readable and easy to debug, our department uses the <strong>ESEC Naming Conventions</strong>—short prefixes (and one suffix) attached to signal and port names to immediately reveal their role. You will see this reference block in the header comments of every starter <code class="docutils literal notranslate"><span class="pre">.vhd</span></code> file throughout this course.</p>
+<section id="used-right-away-combinational-circuits-interfaces">
+<h4>Used Right Away (Combinational Circuits &amp; Interfaces)<a class="headerlink" href="#used-right-away-combinational-circuits-interfaces" title="Permalink to this heading">#</a></h4>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Prefix / Suffix</p></th>
+<th class="head text-left"><p>Meaning</p></th>
+<th class="head text-left"><p>Example</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">i_</span></code></p></td>
+<td class="text-left"><p>On-chip <strong>input</strong> port</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">i_clk</span></code>, <code class="docutils literal notranslate"><span class="pre">i_data_in</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">o_</span></code></p></td>
+<td class="text-left"><p>On-chip <strong>output</strong> port</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">o_sum</span></code>, <code class="docutils literal notranslate"><span class="pre">o_equals</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">b_</span></code></p></td>
+<td class="text-left"><p>On-chip <strong>bidirectional</strong> port</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">b_data_bus</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">c_</span></code></p></td>
+<td class="text-left"><p>Internal <strong>combinational</strong> signal</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">c_bit_match</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">w_</span></code></p></td>
+<td class="text-left"><p>Internal / top-level <strong>wiring</strong> signal (connecting components)</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">w_carry_1</span></code>, <code class="docutils literal notranslate"><span class="pre">w_bit_match</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">_n</span></code> (suffix)</p></td>
+<td class="text-left"><p><strong>Active-low</strong> signal (<code class="docutils literal notranslate"><span class="pre">'0'</span></code> means active/on)</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">o_seg_n</span></code>, <code class="docutils literal notranslate"><span class="pre">w_7SD_EN_n</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="preview-used-later-this-semester-testbenches-sequential-circuits-fsms">
+<h4>Preview: Used Later This Semester (Testbenches, Sequential Circuits &amp; FSMs)<a class="headerlink" href="#preview-used-later-this-semester-testbenches-sequential-circuits-fsms" title="Permalink to this heading">#</a></h4>
+<p>As you progress through the semester’s in-class exercises and labs, starter code templates will introduce a few additional ESEC prefixes—keep this table handy as a reference:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Prefix</p></th>
+<th class="head text-left"><p>Meaning</p></th>
+<th class="head text-left"><p>Example (from later labs/ICEs)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">f_</span></code></p></td>
+<td class="text-left"><p><strong>Synchronous</strong> / flip-flop signal (updates on a clock edge)</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">f_Q</span></code>, <code class="docutils literal notranslate"><span class="pre">f_Q_next</span></code>, <code class="docutils literal notranslate"><span class="pre">f_sel_n</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">k_</span></code></p></td>
+<td class="text-left"><p><strong>Constant</strong> (fixed value, such as clock period or bus width)</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">k_clk_period</span></code>, <code class="docutils literal notranslate"><span class="pre">k_DIV</span></code>, <code class="docutils literal notranslate"><span class="pre">k_width</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">sm_</span></code></p></td>
+<td class="text-left"><p><strong>State machine</strong> enumerated type definition</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">sm_floor</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">s_</span></code></p></td>
+<td class="text-left"><p><strong>State</strong> name inside a state machine</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">s_floor1</span></code>, <code class="docutils literal notranslate"><span class="pre">s_floor2</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<blockquote>
+<div><p><strong>A Note on Industry Practice:</strong> The ESEC naming convention is a style guide used in our course and department—it is <strong>not</strong> a universal rule of the VHDL language. When you read external textbooks, datasheets, or industry codebases, you will frequently see VHDL code written without prefixes (e.g., <code class="docutils literal notranslate"><span class="pre">clk</span></code>, <code class="docutils literal notranslate"><span class="pre">data_in</span></code>, <code class="docutils literal notranslate"><span class="pre">equals</span></code>) or using a different company’s naming convention. In this course, however, we will use ESEC prefixes consistently in all examples and labs.</p>
+</div></blockquote>
+</section>
+</section>
+<section id="port-modes">
+<h3>Port Modes<a class="headerlink" href="#port-modes" title="Permalink to this heading">#</a></h3>
+<p>Every port in an entity must declare a <strong>mode</strong>, which defines the direction data travels across the boundary of the entity:</p>
+<ul class="simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">IN</span></code></strong>: Data enters the entity only. Inside the architecture, you can <em>read</em> an <code class="docutils literal notranslate"><span class="pre">IN</span></code> port, but you can never assign a value to it.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">OUT</span></code></strong>: Data leaves the entity only. Inside the architecture, you can <em>assign</em> a value to an <code class="docutils literal notranslate"><span class="pre">OUT</span></code> port, but you cannot read its value back internally.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">INOUT</span></code></strong>: Data is <strong>bidirectional</strong>—it can flow both into and out of the entity (used for shared buses, such as memory data pins). Inside the architecture, you can both <em>read from</em> and <em>assign a value to</em> an <code class="docutils literal notranslate"><span class="pre">INOUT</span></code> port.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">BUFFER</span></code></strong>: Data flows out of the entity <em>and</em> is fed back internally so the architecture can both assign a value to it and read its own output back internally.</p></li>
+</ul>
+<blockquote>
+<div><p><strong>Best Practice Note on <code class="docutils literal notranslate"><span class="pre">BUFFER</span></code>:</strong> Although VHDL includes the <code class="docutils literal notranslate"><span class="pre">BUFFER</span></code> mode, professional FPGA designers generally <strong>avoid</strong> using <code class="docutils literal notranslate"><span class="pre">BUFFER</span></code> ports. In hierarchical designs, connecting a <code class="docutils literal notranslate"><span class="pre">BUFFER</span></code> port to other components can cause strict type/mode mismatch errors. The recommended best practice whenever you need to both output a signal <em>and</em> read it internally is to declare an internal <code class="docutils literal notranslate"><span class="pre">SIGNAL</span></code>, read and drive that internal signal inside the architecture, and then assign it to a standard <code class="docutils literal notranslate"><span class="pre">OUT</span></code> port (e.g., <code class="docutils literal notranslate"><span class="pre">o_flag</span> <span class="pre">&lt;=</span> <span class="pre">c_flag;</span></code>).</p>
+</div></blockquote>
+</section>
+<section id="anatomy-of-an-entity-declaration">
+<h3>Anatomy of an Entity Declaration<a class="headerlink" href="#anatomy-of-an-entity-declaration" title="Permalink to this heading">#</a></h3>
+<p>Here is the general syntax for an entity:</p>
+<div class="highlight-vhdl notranslate"><div class="highlight"><pre><span></span><span class="k">ENTITY</span><span class="w"> </span><span class="nc">entity_name</span><span class="w"> </span><span class="k">IS</span>
+<span class="w">    </span><span class="k">PORT</span><span class="w"> </span><span class="p">(</span>
+<span class="w">        </span><span class="n">name</span><span class="w">      </span><span class="o">:</span><span class="w"> </span><span class="n">mode</span><span class="w"> </span><span class="k">type</span><span class="p">;</span>
+<span class="w">        </span><span class="p">...</span>
+<span class="w">        </span><span class="n">last_name</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">mode</span><span class="w"> </span><span class="k">type</span>
+<span class="w">    </span><span class="p">);</span>
+<span class="k">END</span><span class="w"> </span><span class="nc">entity_name</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>Let’s examine a concrete example: a module named <code class="docutils literal notranslate"><span class="pre">black_box</span></code> with single-bit inputs <code class="docutils literal notranslate"><span class="pre">i_clk</span></code> and <code class="docutils literal notranslate"><span class="pre">i_reset</span></code>, an 8-bit input bus <code class="docutils literal notranslate"><span class="pre">i_data_in</span></code>, an 8-bit output bus <code class="docutils literal notranslate"><span class="pre">o_data_out</span></code>, and a single-bit carry-out output <code class="docutils literal notranslate"><span class="pre">o_carry_out</span></code>.</p>
+<div class="highlight-vhdl notranslate"><div class="highlight"><pre><span></span><span class="k">LIBRARY</span><span class="w"> </span><span class="nn">ieee</span><span class="p">;</span>
+<span class="k">USE</span><span class="w"> </span><span class="nn">ieee.std_logic_1164.</span><span class="k">ALL</span><span class="p">;</span>
+
+<span class="k">ENTITY</span><span class="w"> </span><span class="nc">black_box</span><span class="w"> </span><span class="k">IS</span>
+<span class="w">    </span><span class="k">PORT</span><span class="w"> </span><span class="p">(</span>
+<span class="w">        </span><span class="n">i_clk</span><span class="p">,</span><span class="w"> </span><span class="n">i_reset</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">IN</span><span class="w">  </span><span class="kt">std_logic</span><span class="p">;</span>
+<span class="w">        </span><span class="n">i_data_in</span><span class="w">      </span><span class="o">:</span><span class="w"> </span><span class="k">IN</span><span class="w">  </span><span class="kt">std_logic_vector</span><span class="p">(</span><span class="mi">7</span><span class="w"> </span><span class="k">DOWNTO</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+<span class="w">        </span><span class="n">o_data_out</span><span class="w">     </span><span class="o">:</span><span class="w"> </span><span class="k">OUT</span><span class="w"> </span><span class="kt">std_logic_vector</span><span class="p">(</span><span class="mi">7</span><span class="w"> </span><span class="k">DOWNTO</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+<span class="w">        </span><span class="n">o_carry_out</span><span class="w">    </span><span class="o">:</span><span class="w"> </span><span class="k">OUT</span><span class="w"> </span><span class="kt">std_logic</span>
+<span class="w">    </span><span class="p">);</span>
+<span class="k">END</span><span class="w"> </span><span class="nc">black_box</span><span class="p">;</span>
+</pre></div>
+</div>
+<p><strong>Watch out for these common beginner syntax pitfalls:</strong></p>
+<ol class="arabic simple">
+<li><p><strong>Comma-separated lists:</strong> <code class="docutils literal notranslate"><span class="pre">i_clk</span></code> and <code class="docutils literal notranslate"><span class="pre">i_reset</span></code> share the exact same mode (<code class="docutils literal notranslate"><span class="pre">IN</span></code>) and type (<code class="docutils literal notranslate"><span class="pre">std_logic</span></code>), so they can be declared on the same line separated by a comma.</p></li>
+<li><p><strong>The missing last semicolon:</strong> Notice that <code class="docutils literal notranslate"><span class="pre">o_carry_out</span> <span class="pre">:</span> <span class="pre">OUT</span> <span class="pre">std_logic</span></code> does <strong>not</strong> end with a semicolon! In VHDL, semicolons separate port declarations inside <code class="docutils literal notranslate"><span class="pre">PORT</span> <span class="pre">(...)</span></code>, and the final semicolon goes <em>outside</em> the closing parenthesis: <code class="docutils literal notranslate"><span class="pre">);</span></code>. Putting a semicolon on the last port line is the #1 syntax error for new VHDL students.</p></li>
+<li><p><strong>Matching names:</strong> The name after <code class="docutils literal notranslate"><span class="pre">END</span></code> (<code class="docutils literal notranslate"><span class="pre">black_box</span></code>) must match the name after <code class="docutils literal notranslate"><span class="pre">ENTITY</span></code>.</p></li>
+</ol>
+</section>
+<section id="worked-example-1-interpreting-an-entity-declaration">
+<h3>Worked Example 1: Interpreting an Entity Declaration<a class="headerlink" href="#worked-example-1-interpreting-an-entity-declaration" title="Permalink to this heading">#</a></h3>
+<p><strong>Prompt:</strong> Examine the following VHDL entity declaration. How many total physical input wires and output wires does this chip have? Describe each port in plain English.</p>
+<div class="highlight-vhdl notranslate"><div class="highlight"><pre><span></span><span class="k">LIBRARY</span><span class="w"> </span><span class="nn">ieee</span><span class="p">;</span>
+<span class="k">USE</span><span class="w"> </span><span class="nn">ieee.std_logic_1164.</span><span class="k">ALL</span><span class="p">;</span>
+
+<span class="k">ENTITY</span><span class="w"> </span><span class="nc">mux2to1</span><span class="w"> </span><span class="k">IS</span>
+<span class="w">    </span><span class="k">PORT</span><span class="w"> </span><span class="p">(</span>
+<span class="w">        </span><span class="n">i_data_0</span><span class="p">,</span><span class="w"> </span><span class="n">i_data_1</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">IN</span><span class="w">  </span><span class="kt">std_logic_vector</span><span class="p">(</span><span class="mi">3</span><span class="w"> </span><span class="k">DOWNTO</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+<span class="w">        </span><span class="n">i_select</span><span class="w">           </span><span class="o">:</span><span class="w"> </span><span class="k">IN</span><span class="w">  </span><span class="kt">std_logic</span><span class="p">;</span>
+<span class="w">        </span><span class="n">o_mux_out</span><span class="w">          </span><span class="o">:</span><span class="w"> </span><span class="k">OUT</span><span class="w"> </span><span class="kt">std_logic_vector</span><span class="p">(</span><span class="mi">3</span><span class="w"> </span><span class="k">DOWNTO</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span>
+<span class="w">    </span><span class="p">);</span>
+<span class="k">END</span><span class="w"> </span><span class="nc">mux2to1</span><span class="p">;</span>
+</pre></div>
+</div>
+<section id="solution-walkthrough">
+<h4>Solution Walkthrough<a class="headerlink" href="#solution-walkthrough" title="Permalink to this heading">#</a></h4>
+<ol class="arabic simple">
+<li><p><strong>Identify the entity name:</strong> <code class="docutils literal notranslate"><span class="pre">mux2to1</span></code> (a 2-to-1 multiplexer).</p></li>
+<li><p><strong>Analyze the <code class="docutils literal notranslate"><span class="pre">IN</span></code> ports:</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">i_data_0</span></code> is a 4-bit input bus (<code class="docutils literal notranslate"><span class="pre">3</span> <span class="pre">DOWNTO</span> <span class="pre">0</span></code> = bits 3, 2, 1, 0 <span class="math notranslate nohighlight">\(\rightarrow\)</span> 4 wires).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">i_data_1</span></code> is also a 4-bit input bus (4 wires).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">i_select</span></code> is a 1-bit input (<code class="docutils literal notranslate"><span class="pre">std_logic</span></code> <span class="math notranslate nohighlight">\(\rightarrow\)</span> 1 wire) that selects which input bus passes through to the output.</p></li>
+<li><p><strong>Total input wires:</strong> <span class="math notranslate nohighlight">\(4 + 4 + 1 = 9\)</span> input wires.</p></li>
+</ul>
+</li>
+<li><p><strong>Analyze the <code class="docutils literal notranslate"><span class="pre">OUT</span></code> ports:</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">o_mux_out</span></code> is a 4-bit output bus (<code class="docutils literal notranslate"><span class="pre">3</span> <span class="pre">DOWNTO</span> <span class="pre">0</span></code> <span class="math notranslate nohighlight">\(\rightarrow\)</span> 4 wires).</p></li>
+<li><p><strong>Total output wires:</strong> <span class="math notranslate nohighlight">\(4\)</span> output wires.</p></li>
+</ul>
+</li>
+</ol>
+</section>
+</section>
+<section id="worked-example-2-writing-an-entity-declaration-from-a-specification">
+<h3>Worked Example 2: Writing an Entity Declaration from a Specification<a class="headerlink" href="#worked-example-2-writing-an-entity-declaration-from-a-specification" title="Permalink to this heading">#</a></h3>
+<p><strong>Prompt:</strong> Write a complete VHDL entity declaration for a <strong>Half Adder</strong> named <code class="docutils literal notranslate"><span class="pre">half_adder</span></code>. A Half Adder takes two 1-bit binary inputs (<code class="docutils literal notranslate"><span class="pre">a</span></code> and <code class="docutils literal notranslate"><span class="pre">b</span></code>) and produces two 1-bit outputs: the binary <code class="docutils literal notranslate"><span class="pre">sum</span></code> and the <code class="docutils literal notranslate"><span class="pre">carry_out</span></code>. Follow ESEC naming conventions.</p>
+<section id="id1">
+<h4>Solution Walkthrough<a class="headerlink" href="#id1" title="Permalink to this heading">#</a></h4>
+<ol class="arabic simple">
+<li><p><strong>Start with the IEEE library declarations</strong> so <code class="docutils literal notranslate"><span class="pre">std_logic</span></code> is available.</p></li>
+<li><p><strong>Choose ESEC names:</strong> Conventional half-adder inputs <code class="docutils literal notranslate"><span class="pre">a</span></code> and <code class="docutils literal notranslate"><span class="pre">b</span></code> become <code class="docutils literal notranslate"><span class="pre">i_a</span></code> and <code class="docutils literal notranslate"><span class="pre">i_b</span></code>. Outputs become <code class="docutils literal notranslate"><span class="pre">o_sum</span></code> and <code class="docutils literal notranslate"><span class="pre">o_carry_out</span></code>.</p></li>
+<li><p><strong>Assign modes and types:</strong> All four ports are single-bit wires (<code class="docutils literal notranslate"><span class="pre">std_logic</span></code>). <code class="docutils literal notranslate"><span class="pre">i_a</span></code> and <code class="docutils literal notranslate"><span class="pre">i_b</span></code> are <code class="docutils literal notranslate"><span class="pre">IN</span></code>; <code class="docutils literal notranslate"><span class="pre">o_sum</span></code> and <code class="docutils literal notranslate"><span class="pre">o_carry_out</span></code> are <code class="docutils literal notranslate"><span class="pre">OUT</span></code>.</p></li>
+<li><p><strong>Check punctuation:</strong> No semicolon on the last port line inside <code class="docutils literal notranslate"><span class="pre">PORT</span> <span class="pre">(...)</span></code>.</p></li>
+</ol>
+<div class="highlight-vhdl notranslate"><div class="highlight"><pre><span></span><span class="k">LIBRARY</span><span class="w"> </span><span class="nn">ieee</span><span class="p">;</span>
+<span class="k">USE</span><span class="w"> </span><span class="nn">ieee.std_logic_1164.</span><span class="k">ALL</span><span class="p">;</span>
+
+<span class="k">ENTITY</span><span class="w"> </span><span class="nc">half_adder</span><span class="w"> </span><span class="k">IS</span>
+<span class="w">    </span><span class="k">PORT</span><span class="w"> </span><span class="p">(</span>
+<span class="w">        </span><span class="n">i_a</span><span class="p">,</span><span class="w"> </span><span class="n">i_b</span><span class="w">    </span><span class="o">:</span><span class="w"> </span><span class="k">IN</span><span class="w">  </span><span class="kt">std_logic</span><span class="p">;</span>
+<span class="w">        </span><span class="n">o_sum</span><span class="w">       </span><span class="o">:</span><span class="w"> </span><span class="k">OUT</span><span class="w"> </span><span class="kt">std_logic</span><span class="p">;</span>
+<span class="w">        </span><span class="n">o_carry_out</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">OUT</span><span class="w"> </span><span class="kt">std_logic</span>
+<span class="w">    </span><span class="p">);</span>
+<span class="k">END</span><span class="w"> </span><span class="nc">half_adder</span><span class="p">;</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="checkpoint-2">
+<h3>Checkpoint 2<a class="headerlink" href="#checkpoint-2" title="Permalink to this heading">#</a></h3>
+<p><em>(Check your work against the Checkpoint Answers at the end of the chapter.)</em></p>
+<ol class="arabic">
+<li><p>Identify which of the following VHDL identifiers are <strong>illegal</strong>, and state the rule each one violates:
+<code class="docutils literal notranslate"><span class="pre">i_reset_n</span></code>, <code class="docutils literal notranslate"><span class="pre">4_bit_adder</span></code>, <code class="docutils literal notranslate"><span class="pre">o_sum_</span></code>, <code class="docutils literal notranslate"><span class="pre">w_bus__a</span></code>, <code class="docutils literal notranslate"><span class="pre">out</span></code></p></li>
+<li><p>Suppose <code class="docutils literal notranslate"><span class="pre">o_leds</span></code> is declared as <code class="docutils literal notranslate"><span class="pre">OUT</span> <span class="pre">std_logic_vector(3</span> <span class="pre">DOWNTO</span> <span class="pre">0)</span></code>. Write a single VHDL statement that sets only bit 2 of <code class="docutils literal notranslate"><span class="pre">o_leds</span></code> to logic high (<code class="docutils literal notranslate"><span class="pre">1</span></code>). Should you use single quotes or double quotes?</p></li>
+<li><p>You are designing a circuit where an output port <code class="docutils literal notranslate"><span class="pre">o_flag</span></code> needs to be sent to an external LED <em>and</em> checked internally by another logic gate inside the same architecture. Which port mode technically allows this, and what is the recommended <strong>best practice</strong> alternative?</p></li>
+<li><p>Spot the <strong>two</strong> syntax errors in the following entity declaration:</p>
+<div class="highlight-vhdl notranslate"><div class="highlight"><pre><span></span><span class="k">ENTITY</span><span class="w"> </span><span class="nc">my_gate</span><span class="w"> </span><span class="k">IS</span>
+<span class="w">    </span><span class="k">PORT</span><span class="w"> </span><span class="p">(</span>
+<span class="w">        </span><span class="n">i_in_a</span><span class="p">,</span><span class="w"> </span><span class="n">i_in_b</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">IN</span><span class="w">  </span><span class="kt">std_logic</span><span class="p">;</span>
+<span class="w">        </span><span class="n">o_result</span><span class="w">       </span><span class="o">:</span><span class="w"> </span><span class="k">OUT</span><span class="w"> </span><span class="kt">std_logic</span><span class="p">;</span>
+<span class="w">    </span><span class="p">);</span>
+<span class="k">END</span><span class="w"> </span><span class="nc">gate</span><span class="p">;</span>
+</pre></div>
+</div>
+</li>
+</ol>
+</section>
+</section>
+<hr class="docutils" />
+<section id="the-architecture-body-what-happens-inside-the-black-box">
+<h2>4. The Architecture Body: What Happens Inside the Black Box<a class="headerlink" href="#the-architecture-body-what-happens-inside-the-black-box" title="Permalink to this heading">#</a></h2>
+<p>While the entity defines the pins on the outside of the IC chip, the <strong>architecture</strong> defines what happens inside it. Here is the general template:</p>
+<div class="highlight-vhdl notranslate"><div class="highlight"><pre><span></span><span class="k">ARCHITECTURE</span><span class="w"> </span><span class="nc">arch_name</span><span class="w"> </span><span class="k">OF</span><span class="w"> </span><span class="nc">entity_name</span><span class="w"> </span><span class="k">IS</span>
+<span class="w">    </span><span class="c1">-- Declarative region: optional local signals and component declarations</span>
+<span class="k">BEGIN</span>
+<span class="w">    </span><span class="c1">-- Architecture body: VHDL statements describing the circuit's function</span>
+<span class="k">END</span><span class="w"> </span><span class="nc">arch_name</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>Notice the <strong>declarative region</strong> between <code class="docutils literal notranslate"><span class="pre">IS</span></code> and <code class="docutils literal notranslate"><span class="pre">BEGIN</span></code>. This is where you declare anything <em>internal</em> to the chip—such as local wires (<code class="docutils literal notranslate"><span class="pre">SIGNAL</span></code>) or sub-chips (<code class="docutils literal notranslate"><span class="pre">COMPONENT</span></code>)—that does not connect directly to the outside world.</p>
+<section id="digital-logic-refresher-a-4-bit-equality-comparator">
+<h3>Digital Logic Refresher: A 4-Bit Equality Comparator<a class="headerlink" href="#digital-logic-refresher-a-4-bit-equality-comparator" title="Permalink to this heading">#</a></h3>
+<p>To see how the exact same hardware can be described in three different VHDL styles, let’s build a <strong>4-bit equality comparator</strong> named <code class="docutils literal notranslate"><span class="pre">compare</span></code>. It has two 4-bit input buses (<code class="docutils literal notranslate"><span class="pre">i_bus_a</span></code> and <code class="docutils literal notranslate"><span class="pre">i_bus_b</span></code>) and a single-bit output (<code class="docutils literal notranslate"><span class="pre">o_equals</span></code>). It outputs <code class="docutils literal notranslate"><span class="pre">'1'</span></code> if <code class="docutils literal notranslate"><span class="pre">i_bus_a</span></code> and <code class="docutils literal notranslate"><span class="pre">i_bus_b</span></code> are identical, and <code class="docutils literal notranslate"><span class="pre">'0'</span></code> otherwise.</p>
+<p>How do we build this out of basic logic gates?</p>
+<ol class="arabic simple">
+<li><p>First, compare each pair of corresponding bits (<code class="docutils literal notranslate"><span class="pre">i_bus_a(0)</span></code> with <code class="docutils literal notranslate"><span class="pre">i_bus_b(0)</span></code>, <code class="docutils literal notranslate"><span class="pre">i_bus_a(1)</span></code> with <code class="docutils literal notranslate"><span class="pre">i_bus_b(1)</span></code>, etc.) using a 2-input <strong>XNOR</strong> gate. Remember the truth table for an XNOR gate—it outputs <code class="docutils literal notranslate"><span class="pre">1</span></code> whenever both inputs are <em>equal</em>:</p></li>
+</ol>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p><code class="docutils literal notranslate"><span class="pre">i_in1</span></code></p></th>
+<th class="head text-center"><p><code class="docutils literal notranslate"><span class="pre">i_in2</span></code></p></th>
+<th class="head text-center"><p><code class="docutils literal notranslate"><span class="pre">i_in1</span> <span class="pre">XNOR</span> <span class="pre">i_in2</span></code></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
+<td class="text-center"><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
+<td class="text-center"><p><strong><code class="docutils literal notranslate"><span class="pre">1</span></code></strong></p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
+<td class="text-center"><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
+<td class="text-center"><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
+<td class="text-center"><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
+<td class="text-center"><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
+<td class="text-center"><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
+<td class="text-center"><p><strong><code class="docutils literal notranslate"><span class="pre">1</span></code></strong></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<ol class="arabic simple" start="2">
+<li><p>Next, feed all four XNOR outputs into a 4-input <strong>AND</strong> gate. An AND gate outputs <code class="docutils literal notranslate"><span class="pre">1</span></code> <em>only</em> when <strong>all</strong> of its inputs are <code class="docutils literal notranslate"><span class="pre">1</span></code>. Therefore, <code class="docutils literal notranslate"><span class="pre">o_equals</span></code> will be <code class="docutils literal notranslate"><span class="pre">1</span></code> if and only if all four pairs of bits match!</p></li>
+</ol>
+<p>Below is the schematic diagram of our <code class="docutils literal notranslate"><span class="pre">compare</span></code> entity and its internal gates. Notice how the dashed box represents the <strong>Entity</strong> boundary (its pins), while everything inside the box represents the <strong>Architecture</strong>:</p>
+<svg viewBox="0 0 720 325" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Schematic of 4-bit equality comparator entity compare containing four XNOR gates feeding into a 4-input AND gate" style="max-width: 100%; height: auto; display: block; margin: 1.5rem auto;">
+  <!-- Background -->
+  <rect x="0" y="0" width="720" height="325" rx="8" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+  <!-- Entity Dashed Boundary -->
+  <rect x="115" y="22" width="480" height="282" rx="6" fill="#f8fafc" stroke="#334155" stroke-width="2" stroke-dasharray="8,5"/>
+  <text x="128" y="42" font-family="monospace, sans-serif" font-size="13" font-weight="bold" fill="#1e293b">ENTITY: compare</text>
+  <!-- === XNOR Gate u0 (cy = 85) === -->
+  <line x1="88" y1="76" x2="232" y2="76" stroke="#1e293b" stroke-width="1.8"/>
+  <line x1="88" y1="94" x2="232" y2="94" stroke="#1e293b" stroke-width="1.8"/>
+  <circle cx="115" cy="76" r="3.5" fill="#0f172a"/>
+  <circle cx="115" cy="94" r="3.5" fill="#0f172a"/>
+  <text x="82" y="80" text-anchor="end" font-family="monospace" font-size="11.5" fill="#0f172a">i_bus_a(0)</text>
+  <text x="82" y="98" text-anchor="end" font-family="monospace" font-size="11.5" fill="#0f172a">i_bus_b(0)</text>
+  <!-- XNOR Symbol u0 -->
+  <path d="M 222,67 Q 232,85 222,103" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+  <path d="M 229,67 Q 239,85 229,103 L 248,103 Q 272,101 282,85 Q 272,69 248,67 Z" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+  <circle cx="287" cy="85" r="4.5" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+  <text x="254" y="89" text-anchor="middle" font-family="monospace" font-size="11" font-weight="bold" fill="#0f172a">u0</text>
+  <text x="254" y="61" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#475569">xnor2</text>
+  <!-- === XNOR Gate u1 (cy = 145) === -->
+  <line x1="88" y1="136" x2="232" y2="136" stroke="#1e293b" stroke-width="1.8"/>
+  <line x1="88" y1="154" x2="232" y2="154" stroke="#1e293b" stroke-width="1.8"/>
+  <circle cx="115" cy="136" r="3.5" fill="#0f172a"/>
+  <circle cx="115" cy="154" r="3.5" fill="#0f172a"/>
+  <text x="82" y="140" text-anchor="end" font-family="monospace" font-size="11.5" fill="#0f172a">i_bus_a(1)</text>
+  <text x="82" y="158" text-anchor="end" font-family="monospace" font-size="11.5" fill="#0f172a">i_bus_b(1)</text>
+  <!-- XNOR Symbol u1 -->
+  <path d="M 222,127 Q 232,145 222,163" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+  <path d="M 229,127 Q 239,145 229,163 L 248,163 Q 272,161 282,145 Q 272,129 248,127 Z" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+  <circle cx="287" cy="145" r="4.5" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+  <text x="254" y="149" text-anchor="middle" font-family="monospace" font-size="11" font-weight="bold" fill="#0f172a">u1</text>
+  <!-- === XNOR Gate u2 (cy = 205) === -->
+  <line x1="88" y1="196" x2="232" y2="196" stroke="#1e293b" stroke-width="1.8"/>
+  <line x1="88" y1="214" x2="232" y2="214" stroke="#1e293b" stroke-width="1.8"/>
+  <circle cx="115" cy="196" r="3.5" fill="#0f172a"/>
+  <circle cx="115" cy="214" r="3.5" fill="#0f172a"/>
+  <text x="82" y="200" text-anchor="end" font-family="monospace" font-size="11.5" fill="#0f172a">i_bus_a(2)</text>
+  <text x="82" y="218" text-anchor="end" font-family="monospace" font-size="11.5" fill="#0f172a">i_bus_b(2)</text>
+  <!-- XNOR Symbol u2 -->
+  <path d="M 222,187 Q 232,205 222,223" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+  <path d="M 229,187 Q 239,205 229,223 L 248,223 Q 272,221 282,205 Q 272,189 248,187 Z" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+  <circle cx="287" cy="205" r="4.5" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+  <text x="254" y="209" text-anchor="middle" font-family="monospace" font-size="11" font-weight="bold" fill="#0f172a">u2</text>
+  <!-- === XNOR Gate u3 (cy = 265) === -->
+  <line x1="88" y1="256" x2="232" y2="256" stroke="#1e293b" stroke-width="1.8"/>
+  <line x1="88" y1="274" x2="232" y2="274" stroke="#1e293b" stroke-width="1.8"/>
+  <circle cx="115" cy="256" r="3.5" fill="#0f172a"/>
+  <circle cx="115" cy="274" r="3.5" fill="#0f172a"/>
+  <text x="82" y="260" text-anchor="end" font-family="monospace" font-size="11.5" fill="#0f172a">i_bus_a(3)</text>
+  <text x="82" y="278" text-anchor="end" font-family="monospace" font-size="11.5" fill="#0f172a">i_bus_b(3)</text>
+  <!-- XNOR Symbol u3 -->
+  <path d="M 222,247 Q 232,265 222,283" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+  <path d="M 229,247 Q 239,265 229,283 L 248,283 Q 272,281 282,265 Q 272,249 248,247 Z" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+  <circle cx="287" cy="265" r="4.5" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+  <text x="254" y="269" text-anchor="middle" font-family="monospace" font-size="11" font-weight="bold" fill="#0f172a">u3</text>
+  <!-- === Internal Wires (w_bit_match) connecting XNORs to AND4 === -->
+  <!-- u0 -> AND4 pin 1 (y=148) -->
+  <polyline points="292,85 415,85 415,148 460,148" fill="none" stroke="#0284c7" stroke-width="1.8"/>
+  <text x="352" y="79" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#0369a1">w_bit_match(0)</text>
+  <!-- u1 -> AND4 pin 2 (y=166) -->
+  <polyline points="292,145 395,145 395,166 460,166" fill="none" stroke="#0284c7" stroke-width="1.8"/>
+  <text x="344" y="139" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#0369a1">w_bit_match(1)</text>
+  <!-- u2 -> AND4 pin 3 (y=184) -->
+  <polyline points="292,205 395,205 395,184 460,184" fill="none" stroke="#0284c7" stroke-width="1.8"/>
+  <text x="344" y="220" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#0369a1">w_bit_match(2)</text>
+  <!-- u3 -> AND4 pin 4 (y=202) -->
+  <polyline points="292,265 415,265 415,202 460,202" fill="none" stroke="#0284c7" stroke-width="1.8"/>
+  <text x="352" y="280" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#0369a1">w_bit_match(3)</text>
+  <!-- === 4-Input AND Gate u4 (cy = 175) === -->
+  <path d="M 460,135 L 495,135 A 40,40 0 0 1 495,215 L 460,215 Z" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+  <text x="492" y="179" text-anchor="middle" font-family="monospace" font-size="11.5" font-weight="bold" fill="#0f172a">u4</text>
+  <text x="492" y="128" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#475569">and4</text>
+  <!-- === Output Wire o_equals === -->
+  <line x1="535" y1="175" x2="630" y2="175" stroke="#1e293b" stroke-width="1.8"/>
+  <circle cx="595" cy="175" r="3.5" fill="#0f172a"/>
+  <text x="636" y="179" text-anchor="start" font-family="monospace" font-size="12" font-weight="bold" fill="#0f172a">o_equals</text>
+</svg>
+<p>All three architectures below share this exact same <strong>entity</strong>:</p>
+<div class="highlight-vhdl notranslate"><div class="highlight"><pre><span></span><span class="k">LIBRARY</span><span class="w"> </span><span class="nn">ieee</span><span class="p">;</span>
+<span class="k">USE</span><span class="w"> </span><span class="nn">ieee.std_logic_1164.</span><span class="k">ALL</span><span class="p">;</span>
+
+<span class="k">ENTITY</span><span class="w"> </span><span class="nc">compare</span><span class="w"> </span><span class="k">IS</span>
+<span class="w">    </span><span class="k">PORT</span><span class="w"> </span><span class="p">(</span>
+<span class="w">        </span><span class="n">i_bus_a</span><span class="p">,</span><span class="w"> </span><span class="n">i_bus_b</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">IN</span><span class="w">  </span><span class="kt">std_logic_vector</span><span class="p">(</span><span class="mi">3</span><span class="w"> </span><span class="k">DOWNTO</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+<span class="w">        </span><span class="n">o_equals</span><span class="w">         </span><span class="o">:</span><span class="w"> </span><span class="k">OUT</span><span class="w"> </span><span class="kt">std_logic</span>
+<span class="w">    </span><span class="p">);</span>
+<span class="k">END</span><span class="w"> </span><span class="nc">compare</span><span class="p">;</span>
+</pre></div>
+</div>
+</section>
+<section id="style-1-dataflow-architecture">
+<h3>Style 1: Dataflow Architecture<a class="headerlink" href="#style-1-dataflow-architecture" title="Permalink to this heading">#</a></h3>
+<p><strong>Dataflow</strong> style describes a circuit directly using <strong>Boolean equations</strong> (with logic operators like <code class="docutils literal notranslate"><span class="pre">AND</span></code>, <code class="docutils literal notranslate"><span class="pre">OR</span></code>, <code class="docutils literal notranslate"><span class="pre">NOT</span></code>, <code class="docutils literal notranslate"><span class="pre">XOR</span></code>, and <code class="docutils literal notranslate"><span class="pre">XNOR</span></code>), showing how signals flow through combinational logic from inputs to outputs. (VHDL dataflow also supports <em>conditional signal assignments</em> such as <code class="docutils literal notranslate"><span class="pre">WHEN</span> <span class="pre">...</span> <span class="pre">ELSE</span></code>, which you will encounter in upcoming labs, though Boolean equations give the clearest picture of how dataflow mirrors logic gates.)</p>
+<p>Here is our 4-bit equality comparator written in Dataflow style using Boolean equations and an internal combinational signal <code class="docutils literal notranslate"><span class="pre">c_bit_match</span></code>:</p>
+<div class="highlight-vhdl notranslate"><div class="highlight"><pre><span></span><span class="k">ARCHITECTURE</span><span class="w"> </span><span class="nc">dataflow</span><span class="w"> </span><span class="k">OF</span><span class="w"> </span><span class="nc">compare</span><span class="w"> </span><span class="k">IS</span>
+<span class="w">    </span><span class="k">SIGNAL</span><span class="w"> </span><span class="n">c_bit_match</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">std_logic_vector</span><span class="p">(</span><span class="mi">3</span><span class="w"> </span><span class="k">DOWNTO</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+<span class="k">BEGIN</span>
+<span class="w">    </span><span class="c1">-- Compare each pair of bits using XNOR</span>
+<span class="w">    </span><span class="n">c_bit_match</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">i_bus_a</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">XNOR</span><span class="w"> </span><span class="n">i_bus_b</span><span class="p">(</span><span class="mi">0</span><span class="p">);</span>
+<span class="w">    </span><span class="n">c_bit_match</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">i_bus_a</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">XNOR</span><span class="w"> </span><span class="n">i_bus_b</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
+<span class="w">    </span><span class="n">c_bit_match</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">i_bus_a</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="k">XNOR</span><span class="w"> </span><span class="n">i_bus_b</span><span class="p">(</span><span class="mi">2</span><span class="p">);</span>
+<span class="w">    </span><span class="n">c_bit_match</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">i_bus_a</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="k">XNOR</span><span class="w"> </span><span class="n">i_bus_b</span><span class="p">(</span><span class="mi">3</span><span class="p">);</span>
+
+<span class="w">    </span><span class="c1">-- Output '1' only if ALL four bit pairs match</span>
+<span class="w">    </span><span class="n">o_equals</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">c_bit_match</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">c_bit_match</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">c_bit_match</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">c_bit_match</span><span class="p">(</span><span class="mi">3</span><span class="p">);</span>
+<span class="k">END</span><span class="w"> </span><span class="nc">dataflow</span><span class="p">;</span>
+</pre></div>
+</div>
+<p><strong>Key Concept — The Signal Assignment Operator (<code class="docutils literal notranslate"><span class="pre">&lt;=</span></code>):</strong>
+In many software programming languages, <code class="docutils literal notranslate"><span class="pre">=</span></code> assigns a value to a variable and <code class="docutils literal notranslate"><span class="pre">==</span></code> tests for equality. In VHDL, <strong><code class="docutils literal notranslate"><span class="pre">=</span></code></strong> is <em>only</em> used for <strong>equality comparison</strong>. To drive a value onto a wire/signal, VHDL uses <strong><code class="docutils literal notranslate"><span class="pre">&lt;=</span></code></strong>. Read <code class="docutils literal notranslate"><span class="pre">c_bit_match(0)</span> <span class="pre">&lt;=</span> <span class="pre">i_bus_a(0)</span> <span class="pre">XNOR</span> <span class="pre">i_bus_b(0);</span></code> as: <em>“Wire <code class="docutils literal notranslate"><span class="pre">c_bit_match(0)</span></code> to the XNOR of <code class="docutils literal notranslate"><span class="pre">i_bus_a(0)</span></code> and <code class="docutils literal notranslate"><span class="pre">i_bus_b(0)</span></code>.”</em> Because all five statements are concurrent, their order in the file does not matter.</p>
+</section>
+<section id="style-2-behavioral-architecture">
+<h3>Style 2: Behavioral Architecture<a class="headerlink" href="#style-2-behavioral-architecture" title="Permalink to this heading">#</a></h3>
+<p><strong>Behavioral</strong> style describes <em>what</em> the circuit does at a higher, algorithmic level—without writing out individual gate equations. To use high-level constructs like <code class="docutils literal notranslate"><span class="pre">IF</span> <span class="pre">...</span> <span class="pre">THEN</span> <span class="pre">...</span> <span class="pre">ELSE</span></code>, we place them inside a <strong><code class="docutils literal notranslate"><span class="pre">PROCESS</span></code></strong> block.</p>
+<div class="highlight-vhdl notranslate"><div class="highlight"><pre><span></span><span class="k">ARCHITECTURE</span><span class="w"> </span><span class="nc">behavior</span><span class="w"> </span><span class="k">OF</span><span class="w"> </span><span class="nc">compare</span><span class="w"> </span><span class="k">IS</span>
+<span class="k">BEGIN</span>
+<span class="w">    </span><span class="n">comp</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">PROCESS</span><span class="w"> </span><span class="p">(</span><span class="n">i_bus_a</span><span class="p">,</span><span class="w"> </span><span class="n">i_bus_b</span><span class="p">)</span>
+<span class="w">    </span><span class="k">BEGIN</span>
+<span class="w">        </span><span class="k">IF</span><span class="w"> </span><span class="n">i_bus_a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i_bus_b</span><span class="w"> </span><span class="k">THEN</span>
+<span class="w">            </span><span class="n">o_equals</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="sc">'1'</span><span class="p">;</span>
+<span class="w">        </span><span class="k">ELSE</span>
+<span class="w">            </span><span class="n">o_equals</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="sc">'0'</span><span class="p">;</span>
+<span class="w">        </span><span class="k">END</span><span class="w"> </span><span class="k">IF</span><span class="p">;</span>
+<span class="w">    </span><span class="k">END</span><span class="w"> </span><span class="k">PROCESS</span><span class="w"> </span><span class="nc">comp</span><span class="p">;</span>
+<span class="k">END</span><span class="w"> </span><span class="nc">behavior</span><span class="p">;</span>
+</pre></div>
+</div>
+<p><strong>Understanding <code class="docutils literal notranslate"><span class="pre">PROCESS</span></code> and the Sensitivity List:</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">comp</span> <span class="pre">:</span></code> is an optional label naming the process.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">(i_bus_a,</span> <span class="pre">i_bus_b)</span></code> is called the <strong>sensitivity list</strong>. It tells VHDL which input signals can trigger a change in this circuit. Whenever <code class="docutils literal notranslate"><span class="pre">i_bus_a</span></code> or <code class="docutils literal notranslate"><span class="pre">i_bus_b</span></code> changes, the logic inside the process re-evaluates.</p></li>
+<li><p><strong>Software vs. Hardware Caution:</strong> Inside a <code class="docutils literal notranslate"><span class="pre">PROCESS</span></code>, statements are evaluated in order from top to bottom (which looks very similar to traditional software code!). However, the <code class="docutils literal notranslate"><span class="pre">PROCESS</span></code> block as a whole still runs <strong>concurrently</strong> with everything else in the architecture, and when synthesized onto an FPGA, this <code class="docutils literal notranslate"><span class="pre">IF/ELSE</span></code> block becomes physical combinational logic gates—not software instructions executed by a CPU.</p></li>
+</ul>
+</section>
+<section id="style-3-structural-architecture">
+<h3>Style 3: Structural Architecture<a class="headerlink" href="#style-3-structural-architecture" title="Permalink to this heading">#</a></h3>
+<p><strong>Structural</strong> style describes a circuit just like the <strong>schematic diagram</strong> shown above. Instead of writing equations or <code class="docutils literal notranslate"><span class="pre">IF</span></code> statements, you explicitly place pre-built <strong>components</strong> (chips) and wire them together.</p>
+<p>Building a structural architecture always follows three steps:</p>
+<ol class="arabic simple">
+<li><p><strong>Declare Components (Stock Your Inventory):</strong> Between <code class="docutils literal notranslate"><span class="pre">IS</span></code> and <code class="docutils literal notranslate"><span class="pre">BEGIN</span></code>, list every building-block component you plan to use, copying its exact <code class="docutils literal notranslate"><span class="pre">PORT</span></code> list.</p></li>
+<li><p><strong>Declare Internal Wiring Signals:</strong> Still between <code class="docutils literal notranslate"><span class="pre">IS</span></code> and <code class="docutils literal notranslate"><span class="pre">BEGIN</span></code>, declare any internal <code class="docutils literal notranslate"><span class="pre">SIGNAL</span></code> wires needed to connect the components to each other (using the <code class="docutils literal notranslate"><span class="pre">w_</span></code> ESEC prefix).</p></li>
+<li><p><strong>Instantiate Components (Place and Wire the Chips):</strong> After <code class="docutils literal notranslate"><span class="pre">BEGIN</span></code>, create uniquely named instances (<code class="docutils literal notranslate"><span class="pre">u0</span></code>, <code class="docutils literal notranslate"><span class="pre">u1</span></code>, etc.) and wire their pins using <strong>named port mapping</strong> (<code class="docutils literal notranslate"><span class="pre">PORT</span> <span class="pre">MAP</span></code>).</p></li>
+</ol>
+<p>Notice below how each component has its own distinct port names (<code class="docutils literal notranslate"><span class="pre">i_in1</span></code>, <code class="docutils literal notranslate"><span class="pre">i_in2</span></code>, <code class="docutils literal notranslate"><span class="pre">o_xnor_out</span></code> on <code class="docutils literal notranslate"><span class="pre">xnor2</span></code>; <code class="docutils literal notranslate"><span class="pre">i_in1</span></code>–<code class="docutils literal notranslate"><span class="pre">i_in4</span></code>, <code class="docutils literal notranslate"><span class="pre">o_and_out</span></code> on <code class="docutils literal notranslate"><span class="pre">and4</span></code>), which makes it easy to distinguish the <em>component’s pins</em> from the <em><code class="docutils literal notranslate"><span class="pre">compare</span></code> entity’s signals</em> (<code class="docutils literal notranslate"><span class="pre">i_bus_a</span></code>, <code class="docutils literal notranslate"><span class="pre">i_bus_b</span></code>, <code class="docutils literal notranslate"><span class="pre">w_bit_match</span></code>, <code class="docutils literal notranslate"><span class="pre">o_equals</span></code>):</p>
+<div class="highlight-vhdl notranslate"><div class="highlight"><pre><span></span><span class="k">ARCHITECTURE</span><span class="w"> </span><span class="nc">structure</span><span class="w"> </span><span class="k">OF</span><span class="w"> </span><span class="nc">compare</span><span class="w"> </span><span class="k">IS</span>
+
+<span class="w">    </span><span class="c1">-- Step 1: Declare components ("stocking the inventory")</span>
+<span class="w">    </span><span class="k">COMPONENT</span><span class="w"> </span><span class="nc">xnor2</span><span class="w"> </span><span class="k">IS</span>
+<span class="w">        </span><span class="k">PORT</span><span class="w"> </span><span class="p">(</span>
+<span class="w">            </span><span class="n">i_in1</span><span class="w">      </span><span class="o">:</span><span class="w"> </span><span class="k">IN</span><span class="w">  </span><span class="kt">std_logic</span><span class="p">;</span>
+<span class="w">            </span><span class="n">i_in2</span><span class="w">      </span><span class="o">:</span><span class="w"> </span><span class="k">IN</span><span class="w">  </span><span class="kt">std_logic</span><span class="p">;</span>
+<span class="w">            </span><span class="n">o_xnor_out</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">OUT</span><span class="w"> </span><span class="kt">std_logic</span>
+<span class="w">        </span><span class="p">);</span>
+<span class="w">    </span><span class="k">END</span><span class="w"> </span><span class="k">COMPONENT</span><span class="w"> </span><span class="nc">xnor2</span><span class="p">;</span>
+
+<span class="w">    </span><span class="k">COMPONENT</span><span class="w"> </span><span class="nc">and4</span><span class="w"> </span><span class="k">IS</span>
+<span class="w">        </span><span class="k">PORT</span><span class="w"> </span><span class="p">(</span>
+<span class="w">            </span><span class="n">i_in1</span><span class="w">     </span><span class="o">:</span><span class="w"> </span><span class="k">IN</span><span class="w">  </span><span class="kt">std_logic</span><span class="p">;</span>
+<span class="w">            </span><span class="n">i_in2</span><span class="w">     </span><span class="o">:</span><span class="w"> </span><span class="k">IN</span><span class="w">  </span><span class="kt">std_logic</span><span class="p">;</span>
+<span class="w">            </span><span class="n">i_in3</span><span class="w">     </span><span class="o">:</span><span class="w"> </span><span class="k">IN</span><span class="w">  </span><span class="kt">std_logic</span><span class="p">;</span>
+<span class="w">            </span><span class="n">i_in4</span><span class="w">     </span><span class="o">:</span><span class="w"> </span><span class="k">IN</span><span class="w">  </span><span class="kt">std_logic</span><span class="p">;</span>
+<span class="w">            </span><span class="n">o_and_out</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">OUT</span><span class="w"> </span><span class="kt">std_logic</span>
+<span class="w">        </span><span class="p">);</span>
+<span class="w">    </span><span class="k">END</span><span class="w"> </span><span class="k">COMPONENT</span><span class="w"> </span><span class="nc">and4</span><span class="p">;</span>
+
+<span class="w">    </span><span class="c1">-- Step 2: Declare internal wiring signals</span>
+<span class="w">    </span><span class="k">SIGNAL</span><span class="w"> </span><span class="n">w_bit_match</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">std_logic_vector</span><span class="p">(</span><span class="mi">3</span><span class="w"> </span><span class="k">DOWNTO</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+
+<span class="k">BEGIN</span>
+
+<span class="w">    </span><span class="c1">-- Step 3: Instantiate components and wire them using named port mapping</span>
+<span class="w">    </span><span class="n">u0</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">xnor2</span>
+<span class="w">        </span><span class="k">PORT</span><span class="w"> </span><span class="k">MAP</span><span class="w"> </span><span class="p">(</span>
+<span class="w">            </span><span class="n">i_in1</span><span class="w">      </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">i_bus_a</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span>
+<span class="w">            </span><span class="n">i_in2</span><span class="w">      </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">i_bus_b</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span>
+<span class="w">            </span><span class="n">o_xnor_out</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">w_bit_match</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="w">        </span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">u1</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">xnor2</span>
+<span class="w">        </span><span class="k">PORT</span><span class="w"> </span><span class="k">MAP</span><span class="w"> </span><span class="p">(</span>
+<span class="w">            </span><span class="n">i_in1</span><span class="w">      </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">i_bus_a</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span>
+<span class="w">            </span><span class="n">i_in2</span><span class="w">      </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">i_bus_b</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span>
+<span class="w">            </span><span class="n">o_xnor_out</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">w_bit_match</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="w">        </span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">u2</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">xnor2</span>
+<span class="w">        </span><span class="k">PORT</span><span class="w"> </span><span class="k">MAP</span><span class="w"> </span><span class="p">(</span>
+<span class="w">            </span><span class="n">i_in1</span><span class="w">      </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">i_bus_a</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span>
+<span class="w">            </span><span class="n">i_in2</span><span class="w">      </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">i_bus_b</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span>
+<span class="w">            </span><span class="n">o_xnor_out</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">w_bit_match</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="w">        </span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">u3</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">xnor2</span>
+<span class="w">        </span><span class="k">PORT</span><span class="w"> </span><span class="k">MAP</span><span class="w"> </span><span class="p">(</span>
+<span class="w">            </span><span class="n">i_in1</span><span class="w">      </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">i_bus_a</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span>
+<span class="w">            </span><span class="n">i_in2</span><span class="w">      </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">i_bus_b</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span>
+<span class="w">            </span><span class="n">o_xnor_out</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">w_bit_match</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+<span class="w">        </span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">u4</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">and4</span>
+<span class="w">        </span><span class="k">PORT</span><span class="w"> </span><span class="k">MAP</span><span class="w"> </span><span class="p">(</span>
+<span class="w">            </span><span class="n">i_in1</span><span class="w">     </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">w_bit_match</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span>
+<span class="w">            </span><span class="n">i_in2</span><span class="w">     </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">w_bit_match</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span>
+<span class="w">            </span><span class="n">i_in3</span><span class="w">     </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">w_bit_match</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span>
+<span class="w">            </span><span class="n">i_in4</span><span class="w">     </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">w_bit_match</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span>
+<span class="w">            </span><span class="n">o_and_out</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">o_equals</span>
+<span class="w">        </span><span class="p">);</span>
+
+<span class="k">END</span><span class="w"> </span><span class="nc">structure</span><span class="p">;</span>
+</pre></div>
+</div>
+<p><strong>Understanding Named Port Mapping (<code class="docutils literal notranslate"><span class="pre">=&gt;</span></code>):</strong>
+One of the most common mistakes beginners make in structural VHDL is thinking the <code class="docutils literal notranslate"><span class="pre">=&gt;</span></code> symbol shows which way data flows. <strong>It does not!</strong> The <code class="docutils literal notranslate"><span class="pre">=&gt;</span></code> symbol is the <strong>association operator</strong>—always read it simply as <strong>“is wired to,”</strong> following this fixed rule:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>   pin_on_the_component   =&gt;   signal_in_this_architecture
+        (LEFT side)                     (RIGHT side)
+</pre></div>
+</div>
+<p>Let’s trace two lines from <code class="docutils literal notranslate"><span class="pre">u0</span></code> (<code class="docutils literal notranslate"><span class="pre">xnor2</span></code>) to see why the direction of data does not change the order:</p>
+<ul class="simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">i_in1</span> <span class="pre">=&gt;</span> <span class="pre">i_bus_a(0)</span></code></strong> <em>(an input to <code class="docutils literal notranslate"><span class="pre">xnor2</span></code>)</em>: The <code class="docutils literal notranslate"><span class="pre">xnor2</span></code> component’s <code class="docutils literal notranslate"><span class="pre">i_in1</span></code> pin (left) <strong>is wired to</strong> bit 0 of <code class="docutils literal notranslate"><span class="pre">compare</span></code>’s <code class="docutils literal notranslate"><span class="pre">i_bus_a</span></code> input bus (right). Even though data flows <em>into</em> <code class="docutils literal notranslate"><span class="pre">i_in1</span></code>, the component’s pin still goes on the <strong>left</strong>.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">o_xnor_out</span> <span class="pre">=&gt;</span> <span class="pre">w_bit_match(0)</span></code></strong> <em>(an output from <code class="docutils literal notranslate"><span class="pre">xnor2</span></code>)</em>: The <code class="docutils literal notranslate"><span class="pre">xnor2</span></code> component’s <code class="docutils literal notranslate"><span class="pre">o_xnor_out</span></code> pin (left) <strong>is wired to</strong> our internal wire <code class="docutils literal notranslate"><span class="pre">w_bit_match(0)</span></code> (right).</p></li>
+<li><p>Then, in <strong><code class="docutils literal notranslate"><span class="pre">u4</span></code></strong> (<code class="docutils literal notranslate"><span class="pre">and4</span></code>), <strong><code class="docutils literal notranslate"><span class="pre">i_in1</span> <span class="pre">=&gt;</span> <span class="pre">w_bit_match(0)</span></code></strong> wires that exact same internal wire <code class="docutils literal notranslate"><span class="pre">w_bit_match(0)</span></code> to the <code class="docutils literal notranslate"><span class="pre">and4</span></code> component’s <code class="docutils literal notranslate"><span class="pre">i_in1</span></code> pin—completing the physical connection shown in the schematic!</p></li>
+</ul>
+</section>
+<section id="comparing-the-three-styles">
+<h3>Comparing the Three Styles<a class="headerlink" href="#comparing-the-three-styles" title="Permalink to this heading">#</a></h3>
+<p>All three architectures above describe the <strong>exact same 4-bit comparator</strong>. In fact, a single VHDL architecture can even mix styles (for example, combining dataflow equations with structural component instances).</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Style</p></th>
+<th class="head text-left"><p>Best Used For</p></th>
+<th class="head text-left"><p>Key Syntax</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><strong>Dataflow</strong></p></td>
+<td class="text-left"><p>Boolean equations and combinational logic</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">&lt;=</span></code>, <code class="docutils literal notranslate"><span class="pre">AND</span></code>, <code class="docutils literal notranslate"><span class="pre">OR</span></code>, <code class="docutils literal notranslate"><span class="pre">XNOR</span></code>, <code class="docutils literal notranslate"><span class="pre">NOT</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Behavioral</strong></p></td>
+<td class="text-left"><p>High-level, algorithmic decision-making</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">PROCESS</span> <span class="pre">(...)</span></code>, <code class="docutils literal notranslate"><span class="pre">IF</span> <span class="pre">...</span> <span class="pre">THEN</span> <span class="pre">...</span> <span class="pre">ELSE</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>Structural</strong></p></td>
+<td class="text-left"><p>Connecting existing modules into a larger system</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">COMPONENT</span></code>, <code class="docutils literal notranslate"><span class="pre">SIGNAL</span></code>, <code class="docutils literal notranslate"><span class="pre">PORT</span> <span class="pre">MAP</span> <span class="pre">(...</span> <span class="pre">=&gt;</span> <span class="pre">...)</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="worked-example-3-writing-a-dataflow-architecture">
+<h3>Worked Example 3: Writing a Dataflow Architecture<a class="headerlink" href="#worked-example-3-writing-a-dataflow-architecture" title="Permalink to this heading">#</a></h3>
+<p><strong>Prompt:</strong> Write a Dataflow architecture named <code class="docutils literal notranslate"><span class="pre">dataflow</span></code> for the <code class="docutils literal notranslate"><span class="pre">half_adder</span></code> entity you saw in Worked Example 2.
+<em>Digital Logic Refresher:</em> In binary addition of two 1-bit numbers <code class="docutils literal notranslate"><span class="pre">i_a</span></code> and <code class="docutils literal notranslate"><span class="pre">i_b</span></code>:</p>
+<ul class="simple">
+<li><p>The sum bit is <code class="docutils literal notranslate"><span class="pre">1</span></code> when <code class="docutils literal notranslate"><span class="pre">i_a</span></code> and <code class="docutils literal notranslate"><span class="pre">i_b</span></code> are different (<code class="docutils literal notranslate"><span class="pre">i_a</span> <span class="pre">XOR</span> <span class="pre">i_b</span></code>).</p></li>
+<li><p>The carry-out bit is <code class="docutils literal notranslate"><span class="pre">1</span></code> only when both <code class="docutils literal notranslate"><span class="pre">i_a</span></code> and <code class="docutils literal notranslate"><span class="pre">i_b</span></code> are <code class="docutils literal notranslate"><span class="pre">1</span></code> (<code class="docutils literal notranslate"><span class="pre">i_a</span> <span class="pre">AND</span> <span class="pre">i_b</span></code>).</p></li>
+</ul>
+<section id="id2">
+<h4>Solution Walkthrough<a class="headerlink" href="#id2" title="Permalink to this heading">#</a></h4>
+<ol class="arabic simple">
+<li><p><strong>Header:</strong> Match the entity name: <code class="docutils literal notranslate"><span class="pre">ARCHITECTURE</span> <span class="pre">dataflow</span> <span class="pre">OF</span> <span class="pre">half_adder</span> <span class="pre">IS</span></code>.</p></li>
+<li><p><strong>Internal signals:</strong> None are needed since both outputs can be driven directly from the inputs.</p></li>
+<li><p><strong>Concurrent equations:</strong> After <code class="docutils literal notranslate"><span class="pre">BEGIN</span></code>, write the two Boolean equations using <code class="docutils literal notranslate"><span class="pre">&lt;=</span></code>. Remember that because VHDL is concurrent, the order of these two lines does not matter.</p></li>
+</ol>
+<div class="highlight-vhdl notranslate"><div class="highlight"><pre><span></span><span class="k">ARCHITECTURE</span><span class="w"> </span><span class="nc">dataflow</span><span class="w"> </span><span class="k">OF</span><span class="w"> </span><span class="nc">half_adder</span><span class="w"> </span><span class="k">IS</span>
+<span class="k">BEGIN</span>
+<span class="w">    </span><span class="n">o_sum</span><span class="w">       </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">i_a</span><span class="w"> </span><span class="k">XOR</span><span class="w"> </span><span class="n">i_b</span><span class="p">;</span>
+<span class="w">    </span><span class="n">o_carry_out</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">i_a</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">i_b</span><span class="p">;</span>
+<span class="k">END</span><span class="w"> </span><span class="nc">dataflow</span><span class="p">;</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="worked-example-4-completing-a-structural-architecture">
+<h3>Worked Example 4: Completing a Structural Architecture<a class="headerlink" href="#worked-example-4-completing-a-structural-architecture" title="Permalink to this heading">#</a></h3>
+<p><strong>Prompt:</strong> A <strong>Full Adder</strong> adds three 1-bit inputs (<code class="docutils literal notranslate"><span class="pre">i_bit_a</span></code>, <code class="docutils literal notranslate"><span class="pre">i_bit_b</span></code>, and <code class="docutils literal notranslate"><span class="pre">i_carry_in</span></code>) to produce <code class="docutils literal notranslate"><span class="pre">o_full_sum</span></code> and <code class="docutils literal notranslate"><span class="pre">o_carry_out</span></code>. It can be built structurally from two <code class="docutils literal notranslate"><span class="pre">half_adder</span></code> components and one 2-input <code class="docutils literal notranslate"><span class="pre">or2</span></code> gate:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">u0</span></code> (<code class="docutils literal notranslate"><span class="pre">half_adder</span></code>) adds <code class="docutils literal notranslate"><span class="pre">i_bit_a</span></code> and <code class="docutils literal notranslate"><span class="pre">i_bit_b</span></code>, outputting partial sum <code class="docutils literal notranslate"><span class="pre">w_partial_sum</span></code> and partial carry <code class="docutils literal notranslate"><span class="pre">w_carry_1</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">u1</span></code> (<code class="docutils literal notranslate"><span class="pre">half_adder</span></code>) adds <code class="docutils literal notranslate"><span class="pre">w_partial_sum</span></code> and <code class="docutils literal notranslate"><span class="pre">i_carry_in</span></code>, outputting the final <code class="docutils literal notranslate"><span class="pre">o_full_sum</span></code> and partial carry <code class="docutils literal notranslate"><span class="pre">w_carry_2</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">u2</span></code> (<code class="docutils literal notranslate"><span class="pre">or2</span></code>) ORs <code class="docutils literal notranslate"><span class="pre">w_carry_1</span></code> and <code class="docutils literal notranslate"><span class="pre">w_carry_2</span></code> to produce <code class="docutils literal notranslate"><span class="pre">o_carry_out</span></code>.</p></li>
+</ul>
+<p>Complete the missing parts of the structural architecture below (the <code class="docutils literal notranslate"><span class="pre">or2</span></code> component declaration, the internal signals, and the <code class="docutils literal notranslate"><span class="pre">u1</span></code> and <code class="docutils literal notranslate"><span class="pre">u2</span></code> instantiations).</p>
+<div class="highlight-vhdl notranslate"><div class="highlight"><pre><span></span><span class="k">LIBRARY</span><span class="w"> </span><span class="nn">ieee</span><span class="p">;</span>
+<span class="k">USE</span><span class="w"> </span><span class="nn">ieee.std_logic_1164.</span><span class="k">ALL</span><span class="p">;</span>
+
+<span class="k">ENTITY</span><span class="w"> </span><span class="nc">full_adder</span><span class="w"> </span><span class="k">IS</span>
+<span class="w">    </span><span class="k">PORT</span><span class="w"> </span><span class="p">(</span>
+<span class="w">        </span><span class="n">i_bit_a</span><span class="p">,</span><span class="w"> </span><span class="n">i_bit_b</span><span class="p">,</span><span class="w"> </span><span class="n">i_carry_in</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">IN</span><span class="w">  </span><span class="kt">std_logic</span><span class="p">;</span>
+<span class="w">        </span><span class="n">o_full_sum</span><span class="p">,</span><span class="w"> </span><span class="n">o_carry_out</span><span class="w">      </span><span class="o">:</span><span class="w"> </span><span class="k">OUT</span><span class="w"> </span><span class="kt">std_logic</span>
+<span class="w">    </span><span class="p">);</span>
+<span class="k">END</span><span class="w"> </span><span class="nc">full_adder</span><span class="p">;</span>
+
+<span class="k">ARCHITECTURE</span><span class="w"> </span><span class="nc">structure</span><span class="w"> </span><span class="k">OF</span><span class="w"> </span><span class="nc">full_adder</span><span class="w"> </span><span class="k">IS</span>
+
+<span class="w">    </span><span class="k">COMPONENT</span><span class="w"> </span><span class="nc">half_adder</span><span class="w"> </span><span class="k">IS</span>
+<span class="w">        </span><span class="k">PORT</span><span class="w"> </span><span class="p">(</span>
+<span class="w">            </span><span class="n">i_a</span><span class="p">,</span><span class="w"> </span><span class="n">i_b</span><span class="w">    </span><span class="o">:</span><span class="w"> </span><span class="k">IN</span><span class="w">  </span><span class="kt">std_logic</span><span class="p">;</span>
+<span class="w">            </span><span class="n">o_sum</span><span class="w">       </span><span class="o">:</span><span class="w"> </span><span class="k">OUT</span><span class="w"> </span><span class="kt">std_logic</span><span class="p">;</span>
+<span class="w">            </span><span class="n">o_carry_out</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">OUT</span><span class="w"> </span><span class="kt">std_logic</span>
+<span class="w">        </span><span class="p">);</span>
+<span class="w">    </span><span class="k">END</span><span class="w"> </span><span class="k">COMPONENT</span><span class="w"> </span><span class="nc">half_adder</span><span class="p">;</span>
+
+<span class="w">    </span><span class="c1">-- TODO 1: Declare the or2 component (ports: i_in1, i_in2, o_or_out)</span>
+
+<span class="w">    </span><span class="c1">-- TODO 2: Declare internal wiring signals w_partial_sum, w_carry_1, and w_carry_2</span>
+
+<span class="k">BEGIN</span>
+
+<span class="w">    </span><span class="n">u0</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">half_adder</span>
+<span class="w">        </span><span class="k">PORT</span><span class="w"> </span><span class="k">MAP</span><span class="w"> </span><span class="p">(</span>
+<span class="w">            </span><span class="n">i_a</span><span class="w">         </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">i_bit_a</span><span class="p">,</span>
+<span class="w">            </span><span class="n">i_b</span><span class="w">         </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">i_bit_b</span><span class="p">,</span>
+<span class="w">            </span><span class="n">o_sum</span><span class="w">       </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">w_partial_sum</span><span class="p">,</span>
+<span class="w">            </span><span class="n">o_carry_out</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">w_carry_1</span>
+<span class="w">        </span><span class="p">);</span>
+
+<span class="w">    </span><span class="c1">-- TODO 3: Instantiate u1 (half_adder) and u2 (or2)</span>
+
+<span class="k">END</span><span class="w"> </span><span class="nc">structure</span><span class="p">;</span>
+</pre></div>
+</div>
+<section id="id3">
+<h4>Solution Walkthrough<a class="headerlink" href="#id3" title="Permalink to this heading">#</a></h4>
+<ol class="arabic simple">
+<li><p><strong>TODO 1 (Component Declaration):</strong> Declare <code class="docutils literal notranslate"><span class="pre">or2</span></code> with <code class="docutils literal notranslate"><span class="pre">i_in1,</span> <span class="pre">i_in2</span> <span class="pre">:</span> <span class="pre">IN</span> <span class="pre">std_logic;</span></code> and <code class="docutils literal notranslate"><span class="pre">o_or_out</span> <span class="pre">:</span> <span class="pre">OUT</span> <span class="pre">std_logic</span></code> (no trailing semicolon).</p></li>
+<li><p><strong>TODO 2 (Internal Signals):</strong> Declare <code class="docutils literal notranslate"><span class="pre">w_partial_sum</span></code>, <code class="docutils literal notranslate"><span class="pre">w_carry_1</span></code>, and <code class="docutils literal notranslate"><span class="pre">w_carry_2</span></code> as <code class="docutils literal notranslate"><span class="pre">std_logic</span></code> using the <code class="docutils literal notranslate"><span class="pre">SIGNAL</span></code> keyword.</p></li>
+<li><p><strong>TODO 3 (Instantiations):</strong> Always keep the <strong>component’s port on the left</strong> of <code class="docutils literal notranslate"><span class="pre">=&gt;</span></code> and the <strong><code class="docutils literal notranslate"><span class="pre">full_adder</span></code> signal/port on the right</strong>:</p>
+<ul class="simple">
+<li><p>For <code class="docutils literal notranslate"><span class="pre">u1</span></code>, map <code class="docutils literal notranslate"><span class="pre">half_adder</span></code>’s <code class="docutils literal notranslate"><span class="pre">i_a</span></code> to <code class="docutils literal notranslate"><span class="pre">w_partial_sum</span></code>, <code class="docutils literal notranslate"><span class="pre">i_b</span></code> to <code class="docutils literal notranslate"><span class="pre">i_carry_in</span></code>, <code class="docutils literal notranslate"><span class="pre">o_sum</span></code> to <code class="docutils literal notranslate"><span class="pre">o_full_sum</span></code>, and <code class="docutils literal notranslate"><span class="pre">o_carry_out</span></code> to <code class="docutils literal notranslate"><span class="pre">w_carry_2</span></code>.</p></li>
+<li><p>For <code class="docutils literal notranslate"><span class="pre">u2</span></code>, map <code class="docutils literal notranslate"><span class="pre">or2</span></code>’s <code class="docutils literal notranslate"><span class="pre">i_in1</span></code> to <code class="docutils literal notranslate"><span class="pre">w_carry_1</span></code>, <code class="docutils literal notranslate"><span class="pre">i_in2</span></code> to <code class="docutils literal notranslate"><span class="pre">w_carry_2</span></code>, and <code class="docutils literal notranslate"><span class="pre">o_or_out</span></code> to <code class="docutils literal notranslate"><span class="pre">o_carry_out</span></code>.</p></li>
+</ul>
+</li>
+</ol>
+<div class="highlight-vhdl notranslate"><div class="highlight"><pre><span></span><span class="k">ARCHITECTURE</span><span class="w"> </span><span class="nc">structure</span><span class="w"> </span><span class="k">OF</span><span class="w"> </span><span class="nc">full_adder</span><span class="w"> </span><span class="k">IS</span>
+
+<span class="w">    </span><span class="k">COMPONENT</span><span class="w"> </span><span class="nc">half_adder</span><span class="w"> </span><span class="k">IS</span>
+<span class="w">        </span><span class="k">PORT</span><span class="w"> </span><span class="p">(</span>
+<span class="w">            </span><span class="n">i_a</span><span class="p">,</span><span class="w"> </span><span class="n">i_b</span><span class="w">    </span><span class="o">:</span><span class="w"> </span><span class="k">IN</span><span class="w">  </span><span class="kt">std_logic</span><span class="p">;</span>
+<span class="w">            </span><span class="n">o_sum</span><span class="w">       </span><span class="o">:</span><span class="w"> </span><span class="k">OUT</span><span class="w"> </span><span class="kt">std_logic</span><span class="p">;</span>
+<span class="w">            </span><span class="n">o_carry_out</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">OUT</span><span class="w"> </span><span class="kt">std_logic</span>
+<span class="w">        </span><span class="p">);</span>
+<span class="w">    </span><span class="k">END</span><span class="w"> </span><span class="k">COMPONENT</span><span class="w"> </span><span class="nc">half_adder</span><span class="p">;</span>
+
+<span class="w">    </span><span class="k">COMPONENT</span><span class="w"> </span><span class="nc">or2</span><span class="w"> </span><span class="k">IS</span>
+<span class="w">        </span><span class="k">PORT</span><span class="w"> </span><span class="p">(</span>
+<span class="w">            </span><span class="n">i_in1</span><span class="p">,</span><span class="w"> </span><span class="n">i_in2</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">IN</span><span class="w">  </span><span class="kt">std_logic</span><span class="p">;</span>
+<span class="w">            </span><span class="n">o_or_out</span><span class="w">     </span><span class="o">:</span><span class="w"> </span><span class="k">OUT</span><span class="w"> </span><span class="kt">std_logic</span>
+<span class="w">        </span><span class="p">);</span>
+<span class="w">    </span><span class="k">END</span><span class="w"> </span><span class="k">COMPONENT</span><span class="w"> </span><span class="nc">or2</span><span class="p">;</span>
+
+<span class="w">    </span><span class="k">SIGNAL</span><span class="w"> </span><span class="n">w_partial_sum</span><span class="p">,</span><span class="w"> </span><span class="n">w_carry_1</span><span class="p">,</span><span class="w"> </span><span class="n">w_carry_2</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">std_logic</span><span class="p">;</span>
+
+<span class="k">BEGIN</span>
+
+<span class="w">    </span><span class="n">u0</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">half_adder</span>
+<span class="w">        </span><span class="k">PORT</span><span class="w"> </span><span class="k">MAP</span><span class="w"> </span><span class="p">(</span>
+<span class="w">            </span><span class="n">i_a</span><span class="w">         </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">i_bit_a</span><span class="p">,</span>
+<span class="w">            </span><span class="n">i_b</span><span class="w">         </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">i_bit_b</span><span class="p">,</span>
+<span class="w">            </span><span class="n">o_sum</span><span class="w">       </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">w_partial_sum</span><span class="p">,</span>
+<span class="w">            </span><span class="n">o_carry_out</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">w_carry_1</span>
+<span class="w">        </span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">u1</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">half_adder</span>
+<span class="w">        </span><span class="k">PORT</span><span class="w"> </span><span class="k">MAP</span><span class="w"> </span><span class="p">(</span>
+<span class="w">            </span><span class="n">i_a</span><span class="w">         </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">w_partial_sum</span><span class="p">,</span>
+<span class="w">            </span><span class="n">i_b</span><span class="w">         </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">i_carry_in</span><span class="p">,</span>
+<span class="w">            </span><span class="n">o_sum</span><span class="w">       </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">o_full_sum</span><span class="p">,</span>
+<span class="w">            </span><span class="n">o_carry_out</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">w_carry_2</span>
+<span class="w">        </span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">u2</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">or2</span>
+<span class="w">        </span><span class="k">PORT</span><span class="w"> </span><span class="k">MAP</span><span class="w"> </span><span class="p">(</span>
+<span class="w">            </span><span class="n">i_in1</span><span class="w">    </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">w_carry_1</span><span class="p">,</span>
+<span class="w">            </span><span class="n">i_in2</span><span class="w">    </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">w_carry_2</span><span class="p">,</span>
+<span class="w">            </span><span class="n">o_or_out</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">o_carry_out</span>
+<span class="w">        </span><span class="p">);</span>
+
+<span class="k">END</span><span class="w"> </span><span class="nc">structure</span><span class="p">;</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="checkpoint-3">
+<h3>Checkpoint 3<a class="headerlink" href="#checkpoint-3" title="Permalink to this heading">#</a></h3>
+<p><em>(Check your work against the Checkpoint Answers at the end of the chapter.)</em></p>
+<ol class="arabic simple">
+<li><p>In VHDL, what is the difference between <code class="docutils literal notranslate"><span class="pre">=</span></code>, <code class="docutils literal notranslate"><span class="pre">&lt;=</span></code>, and <code class="docutils literal notranslate"><span class="pre">=&gt;</span></code>?</p></li>
+<li><p>Look at the Behavioral architecture of <code class="docutils literal notranslate"><span class="pre">compare</span></code>. Why are <code class="docutils literal notranslate"><span class="pre">i_bus_a</span></code> and <code class="docutils literal notranslate"><span class="pre">i_bus_b</span></code> listed in <code class="docutils literal notranslate"><span class="pre">PROCESS</span> <span class="pre">(i_bus_a,</span> <span class="pre">i_bus_b)</span></code>?</p></li>
+<li><p>In a Structural architecture, why is it an error to instantiate a component (like <code class="docutils literal notranslate"><span class="pre">u0</span> <span class="pre">:</span> <span class="pre">xnor2</span> <span class="pre">PORT</span> <span class="pre">MAP</span> <span class="pre">(...)</span></code>) without first writing a <code class="docutils literal notranslate"><span class="pre">COMPONENT</span> <span class="pre">xnor2</span> <span class="pre">...</span> <span class="pre">END</span> <span class="pre">COMPONENT;</span></code> declaration?</p></li>
+</ol>
+</section>
+</section>
+<hr class="docutils" />
+<section id="designing-big-systems-abstraction-and-hierarchy">
+<h2>5. Designing Big Systems: Abstraction and Hierarchy<a class="headerlink" href="#designing-big-systems-abstraction-and-hierarchy" title="Permalink to this heading">#</a></h2>
+<p>You just saw how two Half Adders and an OR gate can be wired together to create a Full Adder. Now imagine trying to design an entire computer processor—containing millions of logic gates—by writing every single gate in one massive file. It would be impossible to read, test, or debug.</p>
+<p>Digital engineers tame this complexity using two foundational concepts:</p>
+<section id="abstraction">
+<h3>1. Abstraction<a class="headerlink" href="#abstraction" title="Permalink to this heading">#</a></h3>
+<p>Once an entity/architecture pair (like <code class="docutils literal notranslate"><span class="pre">full_adder</span></code>) has been designed and thoroughly tested, you <strong>no longer need to think about the gates inside it</strong>. You can treat it as a trusted “black box” and think of it strictly from the <em>“what do these pins do?”</em> point of view. That is <strong>abstraction</strong>.</p>
+</section>
+<section id="hierarchy">
+<h3>2. Hierarchy<a class="headerlink" href="#hierarchy" title="Permalink to this heading">#</a></h3>
+<p><strong>Hierarchy</strong> means building complex systems in layers out of increasingly complex, abstracted entities. Instead of jumping straight from basic gates to a 32-bit adder, you build step by step:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>  Level 1 (Gate Level):      XOR, AND, OR gates
+                                   │
+                                   ▼
+  Level 2 (Half Adder):      Built from 1 XOR gate + 1 AND gate
+                                   │
+                                   ▼
+  Level 3 (Full Adder):      Built from 2 Half Adders + 1 OR gate
+                                   │
+                                   ▼
+  Level 4 (32-bit Adder):    Built from 32 Full Adders chained together
+</pre></div>
+</div>
+<p>Notice how VHDL’s <strong>Structural</strong> architecture directly supports both principles: you declare a tested lower-level entity as a <code class="docutils literal notranslate"><span class="pre">COMPONENT</span></code> (relying on <strong>abstraction</strong> so you only care about its pins), and then instantiate multiple copies of it inside a higher-level architecture (building <strong>hierarchy</strong>).</p>
+</section>
+<section id="checkpoint-4">
+<h3>Checkpoint 4<a class="headerlink" href="#checkpoint-4" title="Permalink to this heading">#</a></h3>
+<p><em>(Check your work against the Checkpoint Answers at the end of the chapter.)</em></p>
+<ol class="arabic simple">
+<li><p>Once you have built and verified your <code class="docutils literal notranslate"><span class="pre">full_adder</span></code> entity/architecture pair, how does <strong>abstraction</strong> help you when you move on to building a 32-bit adder?</p></li>
+<li><p>Give an example of <strong>hierarchy</strong> from the <code class="docutils literal notranslate"><span class="pre">compare</span></code> circuit we built earlier in this chapter.</p></li>
+</ol>
+</section>
+</section>
+<hr class="docutils" />
+<section id="chapter-summary-quick-reference">
+<h2>Chapter Summary &amp; Quick Reference<a class="headerlink" href="#chapter-summary-quick-reference" title="Permalink to this heading">#</a></h2>
+<ul class="simple">
+<li><p><strong>Concurrent Hardware:</strong> VHDL describes physical digital circuits that run simultaneously on an FPGA, not sequential software instructions.</p></li>
+<li><p><strong>Entity/Architecture Pair:</strong> Every VHDL module has an <strong>Entity</strong> (the external pins/ports of the IC chip) and an <strong>Architecture</strong> (the internal structure/behavior inside that chip).</p></li>
+<li><p><strong>Libraries &amp; Types:</strong> Include <code class="docutils literal notranslate"><span class="pre">LIBRARY</span> <span class="pre">ieee;</span> <span class="pre">USE</span> <span class="pre">ieee.std_logic_1164.ALL;</span></code> to use <code class="docutils literal notranslate"><span class="pre">std_logic</span></code> (1-bit wire, single quotes <code class="docutils literal notranslate"><span class="pre">'0'</span></code>/<code class="docutils literal notranslate"><span class="pre">'1'</span></code>) and <code class="docutils literal notranslate"><span class="pre">std_logic_vector</span></code> (multi-bit bus, double quotes <code class="docutils literal notranslate"><span class="pre">&quot;...&quot;</span></code>, typically <code class="docutils literal notranslate"><span class="pre">DOWNTO</span></code>, indexed with parentheses like <code class="docutils literal notranslate"><span class="pre">i_bus_a(0)</span></code>).</p></li>
+<li><p><strong>Port Modes:</strong> <code class="docutils literal notranslate"><span class="pre">IN</span></code> (read only), <code class="docutils literal notranslate"><span class="pre">OUT</span></code> (assign only, cannot read internally), <code class="docutils literal notranslate"><span class="pre">INOUT</span></code> (bidirectional—can both read and assign), and <code class="docutils literal notranslate"><span class="pre">BUFFER</span></code> (output that can also be read internally—though using an internal <code class="docutils literal notranslate"><span class="pre">SIGNAL</span></code> assigned to an <code class="docutils literal notranslate"><span class="pre">OUT</span></code> port is preferred).</p></li>
+<li><p><strong>Three Architecture Styles:</strong></p>
+<ul>
+<li><p><strong>Dataflow:</strong> Concurrent Boolean equations (and conditional assignments).</p></li>
+<li><p><strong>Behavioral:</strong> Algorithmic descriptions inside a <code class="docutils literal notranslate"><span class="pre">PROCESS</span></code> block.</p></li>
+<li><p><strong>Structural:</strong> Explicit <code class="docutils literal notranslate"><span class="pre">COMPONENT</span></code> declarations, internal <code class="docutils literal notranslate"><span class="pre">SIGNAL</span></code> wires, and uniquely <strong>Named Instances</strong> connected via named <code class="docutils literal notranslate"><span class="pre">PORT</span> <span class="pre">MAP</span></code> (<code class="docutils literal notranslate"><span class="pre">component_pin</span> <span class="pre">=&gt;</span> <span class="pre">signal_in_this_architecture</span></code>).</p></li>
+</ul>
+</li>
+<li><p><strong>Abstraction &amp; Hierarchy:</strong> Hide tested internal details behind an entity’s pins, and assemble small building blocks into complex systems.</p></li>
+</ul>
+</section>
+<hr class="docutils" />
+<section id="checkpoint-answers">
+<h2>Checkpoint Answers<a class="headerlink" href="#checkpoint-answers" title="Permalink to this heading">#</a></h2>
+<section id="checkpoint-1-answers">
+<h3>Checkpoint 1 Answers<a class="headerlink" href="#checkpoint-1-answers" title="Permalink to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p>VHDL is a hardware description language, not a software programming language. When synthesized for an FPGA, VHDL creates physical logic gates and wires that all operate <strong>concurrently</strong> (at the same time), rather than instructions executed one by one on a CPU.</p></li>
+<li><p><strong>No.</strong> Because dataflow statements represent independent physical circuits operating concurrently, the order in which they are written in the file does not change the hardware created.</p></li>
+</ol>
+</section>
+<section id="checkpoint-2-answers">
+<h3>Checkpoint 2 Answers<a class="headerlink" href="#checkpoint-2-answers" title="Permalink to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">i_reset_n</span></code></strong> is <strong>legal</strong>. The illegal ones are:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">4_bit_adder</span></code>: Starts with a digit (must start with a letter).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">o_sum_</span></code>: Ends with an underscore.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">w_bus__a</span></code>: Contains two consecutive underscores.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">out</span></code>: Reserved VHDL keyword.</p></li>
+</ul>
+</li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">o_leds(2)</span> <span class="pre">&lt;=</span> <span class="pre">'1';</span></code></strong> You must use <strong>single quotes</strong> (<code class="docutils literal notranslate"><span class="pre">'1'</span></code>) because <code class="docutils literal notranslate"><span class="pre">o_leds(2)</span></code> selects a single wire (<code class="docutils literal notranslate"><span class="pre">std_logic</span></code>) from the 4-bit bus.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">BUFFER</span></code></strong> technically allows data to go out of the entity and be read back internally. However, the recommended <strong>best practice</strong> is to declare an internal <code class="docutils literal notranslate"><span class="pre">SIGNAL</span></code>, read and drive it inside the architecture, and assign it to a standard <code class="docutils literal notranslate"><span class="pre">OUT</span></code> port.</p></li>
+<li><p>Error 1: There is an extra semicolon after <code class="docutils literal notranslate"><span class="pre">o_result</span> <span class="pre">:</span> <span class="pre">OUT</span> <span class="pre">std_logic;</span></code> (the last port before <code class="docutils literal notranslate"><span class="pre">);</span></code> must not have a semicolon). Error 2: The closing line says <code class="docutils literal notranslate"><span class="pre">END</span> <span class="pre">gate;</span></code>, which does not match the entity name <code class="docutils literal notranslate"><span class="pre">my_gate</span></code> (it should be <code class="docutils literal notranslate"><span class="pre">END</span> <span class="pre">my_gate;</span></code>).</p></li>
+</ol>
+</section>
+<section id="checkpoint-3-answers">
+<h3>Checkpoint 3 Answers<a class="headerlink" href="#checkpoint-3-answers" title="Permalink to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">=</span></code></strong> tests for equality (like <code class="docutils literal notranslate"><span class="pre">==</span></code> in many software languages). <strong><code class="docutils literal notranslate"><span class="pre">&lt;=</span></code></strong> is the signal assignment operator (drives a value onto a wire/signal). <strong><code class="docutils literal notranslate"><span class="pre">=&gt;</span></code></strong> is the port mapping association operator (wires a component’s pin on the left to a local signal on the right).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">(i_bus_a,</span> <span class="pre">i_bus_b)</span></code> is the <strong>sensitivity list</strong>. It tells VHDL that the logic inside the process depends on <code class="docutils literal notranslate"><span class="pre">i_bus_a</span></code> and <code class="docutils literal notranslate"><span class="pre">i_bus_b</span></code>, so the process should re-evaluate whenever either input changes.</p></li>
+<li><p>Declaring a <code class="docutils literal notranslate"><span class="pre">COMPONENT</span></code> puts that building block into your architecture’s “parts inventory.” Without the declaration, VHDL does not know what pins the <code class="docutils literal notranslate"><span class="pre">xnor2</span></code> chip has when you try to instantiate and wire it.</p></li>
+</ol>
+</section>
+<section id="checkpoint-4-answers">
+<h3>Checkpoint 4 Answers<a class="headerlink" href="#checkpoint-4-answers" title="Permalink to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p>Because <code class="docutils literal notranslate"><span class="pre">full_adder</span></code> is already designed and tested, abstraction lets you ignore its internal Half Adders and OR gate and think of it purely as a black box with three input pins (<code class="docutils literal notranslate"><span class="pre">i_bit_a</span></code>, <code class="docutils literal notranslate"><span class="pre">i_bit_b</span></code>, <code class="docutils literal notranslate"><span class="pre">i_carry_in</span></code>) and two output pins (<code class="docutils literal notranslate"><span class="pre">o_full_sum</span></code>, <code class="docutils literal notranslate"><span class="pre">o_carry_out</span></code>).</p></li>
+<li><p>In the structural <code class="docutils literal notranslate"><span class="pre">compare</span></code> circuit, the higher-level 4-bit <code class="docutils literal notranslate"><span class="pre">compare</span></code> entity is built hierarchically out of lower-level <code class="docutils literal notranslate"><span class="pre">xnor2</span></code> and <code class="docutils literal notranslate"><span class="pre">and4</span></code> gate components.</p></li>
+</ol>
+</section>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./appendix"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#learning-objectives">Learning Objectives</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#before-you-begin">Before You Begin</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#describing-hardware-instead-of-writing-software">1. Describing Hardware Instead of Writing Software</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#concurrency-everything-happens-at-once">Concurrency: Everything Happens at Once</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#checkpoint-1">Checkpoint 1</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-four-pillars-of-vhdl-design">2. The Four Pillars of VHDL Design</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-entity-declaration-designing-the-chip-s-pins">3. The Entity Declaration: Designing the Chip’s Pins</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#standard-libraries-and-signal-types-ieee-1164">Standard Libraries and Signal Types (IEEE 1164)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#legal-vhdl-identifiers">Legal VHDL Identifiers</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#esec-naming-conventions">ESEC Naming Conventions</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#used-right-away-combinational-circuits-interfaces">Used Right Away (Combinational Circuits &amp; Interfaces)</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#preview-used-later-this-semester-testbenches-sequential-circuits-fsms">Preview: Used Later This Semester (Testbenches, Sequential Circuits &amp; FSMs)</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#port-modes">Port Modes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#anatomy-of-an-entity-declaration">Anatomy of an Entity Declaration</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#worked-example-1-interpreting-an-entity-declaration">Worked Example 1: Interpreting an Entity Declaration</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#solution-walkthrough">Solution Walkthrough</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#worked-example-2-writing-an-entity-declaration-from-a-specification">Worked Example 2: Writing an Entity Declaration from a Specification</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Solution Walkthrough</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#checkpoint-2">Checkpoint 2</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-architecture-body-what-happens-inside-the-black-box">4. The Architecture Body: What Happens Inside the Black Box</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#digital-logic-refresher-a-4-bit-equality-comparator">Digital Logic Refresher: A 4-Bit Equality Comparator</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#style-1-dataflow-architecture">Style 1: Dataflow Architecture</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#style-2-behavioral-architecture">Style 2: Behavioral Architecture</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#style-3-structural-architecture">Style 3: Structural Architecture</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#comparing-the-three-styles">Comparing the Three Styles</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#worked-example-3-writing-a-dataflow-architecture">Worked Example 3: Writing a Dataflow Architecture</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">Solution Walkthrough</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#worked-example-4-completing-a-structural-architecture">Worked Example 4: Completing a Structural Architecture</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">Solution Walkthrough</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#checkpoint-3">Checkpoint 3</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#designing-big-systems-abstraction-and-hierarchy">5. Designing Big Systems: Abstraction and Hierarchy</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#abstraction">1. Abstraction</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hierarchy">2. Hierarchy</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#checkpoint-4">Checkpoint 4</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#chapter-summary-quick-reference">Chapter Summary &amp; Quick Reference</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#checkpoint-answers">Checkpoint Answers</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#checkpoint-1-answers">Checkpoint 1 Answers</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#checkpoint-2-answers">Checkpoint 2 Answers</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#checkpoint-3-answers">Checkpoint 3 Answers</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#checkpoint-4-answers">Checkpoint 4 Answers</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By DFEC
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2024.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

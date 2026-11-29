@@ -11,7 +11,7 @@
 | 3      | Boolean Equations and Algebra            | 2.2-2.3, ICE1            | HW 3         |                    |
 | 4      | ICE1 - Breadboard Half Adder             |                          | HW 4         |                    |
 | 5      | Multilevel Logic                         | 2.4-2.6, ICE2,           | HW 5         | ICE1               |
-| 6      | VHDL                                     |[VHDLoverview](https://usafa0.sharepoint.com/sites/ECE281/Class%20Materials/Reference/VHDLoverview.pdf?CT=1767475877405&OR=ItemsView&wdOrigin=TEAMSFILE.FILEBROWSER.DOCUMENTLIBRARY)| HW6           |                    |
+| 6      | Fundamentals of VHDL                     |[Fundamentals of VHDL](./appendix/fundamentals_of_vhdl.md)| HW6           |                    |
 | 7      | ICE2 - VHDL Half Adder                   |                          | [HW 7](./HW/HW7.md) |             |
 | 8      | Numbering Systems and Arithmetic         | 1.4                      | HW 8         | ICE2               |
 | 9      | K-Maps                                   | 2.7, Lab 1               | Lab 1 Prelab |                    |
