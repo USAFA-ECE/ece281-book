@@ -26,5 +26,6 @@ parts:
       - file: HW/HW7
   - caption: Appendix
     chapters:
+      - file: appendix/fundamentals_of_vhdl.md
       - file: appendix/github.md
       - file: appendix/vivado.md
