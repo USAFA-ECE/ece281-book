@@ -412,6 +412,16 @@ END compare;
 Here is our 4-bit equality comparator written in Dataflow style using Boolean equations and an internal combinational signal `c_bit_match`:
 
 ```vhdl
+LIBRARY ieee;
+USE ieee.std_logic_1164.ALL;
+
+ENTITY compare IS
+    PORT (
+        i_bus_a, i_bus_b : IN  std_logic_vector(3 DOWNTO 0);
+        o_equals         : OUT std_logic
+    );
+END compare;
+
 ARCHITECTURE dataflow OF compare IS
     SIGNAL c_bit_match : std_logic_vector(3 DOWNTO 0);
 BEGIN
@@ -434,6 +444,16 @@ In many software programming languages, `=` assigns a value to a variable and `=
 **Behavioral** style describes *what* the circuit does at a higher, algorithmic level—without writing out individual gate equations. To use high-level constructs like `IF ... THEN ... ELSE`, we place them inside a **`PROCESS`** block.
 
 ```vhdl
+LIBRARY ieee;
+USE ieee.std_logic_1164.ALL;
+
+ENTITY compare IS
+    PORT (
+        i_bus_a, i_bus_b : IN  std_logic_vector(3 DOWNTO 0);
+        o_equals         : OUT std_logic
+    );
+END compare;
+
 ARCHITECTURE behavior OF compare IS
 BEGIN
     comp : PROCESS (i_bus_a, i_bus_b)
@@ -466,6 +486,16 @@ Building a structural architecture always follows three steps:
 Notice below how each component has its own distinct port names (`i_in1`, `i_in2`, `o_xnor_out` on `xnor2`; `i_in1`–`i_in4`, `o_and_out` on `and4`), which makes it easy to distinguish the *component's pins* from the *`compare` entity's signals* (`i_bus_a`, `i_bus_b`, `c_bit_match`, `o_equals`):
 
 ```vhdl
+LIBRARY ieee;
+USE ieee.std_logic_1164.ALL;
+
+ENTITY compare IS
+    PORT (
+        i_bus_a, i_bus_b : IN  std_logic_vector(3 DOWNTO 0);
+        o_equals         : OUT std_logic
+    );
+END compare;
+
 ARCHITECTURE structure OF compare IS
 
     -- Step 1: Declare components ("stocking the inventory")
